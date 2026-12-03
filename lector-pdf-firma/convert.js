@@ -29,6 +29,7 @@
     get: id => tx('readonly', s => s.get(id)),
     put: doc => { doc.updated = Date.now(); return tx('readwrite', s => s.put(doc)); },
     del: id => tx('readwrite', s => s.delete(id)),
+    _raw: doc => tx('readwrite', s => s.put(doc)),
     newId: () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7)
   };
 

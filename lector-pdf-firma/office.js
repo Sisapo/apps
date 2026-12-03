@@ -86,8 +86,9 @@
       slides: [['pptx', 'PowerPoint (.pptx)'], ['pdf', 'PDF'], ['pdfsign', 'PDF para firmar']],
       register: [['xlsx', 'Excel (.xlsx)'], ['csv', 'CSV'], ['pdf', 'PDF'], ['pdfsign', 'PDF para firmar']] }[doc.type];
     for (const [v, n] of opts) exp.appendChild(el('option', { value: v }, n));
+    exp.appendChild(el('option', { value: 'drive' }, 'Guardar copia en Google Drive (' + { text: 'Word', sheet: 'Excel', slides: 'PowerPoint', register: 'Excel' }[doc.type] + ')'));
     const body = $('ofBody'); body.innerHTML = ''; body.className = 'of-' + doc.type;
-    cur = { doc, api: null, timer: null };
+    cur = { doc, api: null, timer: null, snap: JSON.stringify([doc.title, doc.data]) };
     const onChange = () => { $('ofSaved').textContent = 'Guardando…'; clearTimeout(cur.timer); cur.timer = setTimeout(save, 700); };
     try {
       if (doc.type === 'text') cur.api = mountWriter(body, doc.data, onChange);
@@ -99,8 +100,10 @@
   async function save() {
     if (!cur || !cur.api) return;
     clearTimeout(cur.timer);
-    cur.doc.title = $('ofTitle').value.trim() || 'Sin título';
-    cur.doc.data = cur.api.serialize();
+    const title = $('ofTitle').value.trim() || 'Sin título', data = cur.api.serialize();
+    const snap = JSON.stringify([title, data]);
+    if (snap === cur.snap) { $('ofSaved').textContent = 'Guardado'; return; }
+    cur.doc.title = title; cur.doc.data = data; cur.snap = snap;
     try { await O.Store.put(cur.doc); $('ofSaved').textContent = 'Guardado'; } catch (e) { $('ofSaved').textContent = 'No se pudo guardar'; }
   }
   async function closeEditor() {
@@ -115,6 +118,12 @@
     await save(); const name = O.safeName(cur.doc.title);
     try {
       status('Exportando…');
+      if (v === 'drive') {
+        if (!O.Drive) throw new Error('Sincronización no disponible.');
+        const t = cur.doc.type; const blob = t === 'text' ? await cur.api.toDocx(cur.doc.title) : t === 'slides' ? await cur.api.toPptx(cur.doc.title) : cur.api.toXlsxBlob();
+        await O.Drive.saveCopy(blob, name + (t === 'text' ? '.docx' : t === 'slides' ? '.pptx' : '.xlsx'));
+        status('Copia guardada en Google Drive, carpeta «Lector y oficina».', 'ok'); return;
+      }
       if (v === 'docx') O.saveBlob(await cur.api.toDocx(cur.doc.title), name + '.docx');
       else if (v === 'xlsx') O.saveBlob(cur.api.toXlsxBlob(), name + '.xlsx');
       else if (v === 'csv') O.saveBlob(new Blob([cur.api.toCsv()], { type: 'text/csv;charset=utf-8' }), name + '.csv');

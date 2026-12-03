@@ -131,6 +131,7 @@ mark.hit{background:#ffe066;color:inherit;border-radius:2px}mark.hit.cur{backgro
 body.comic-open{overflow:hidden}
 
 /* inicio */
+.steps{padding-left:20px}.steps li{margin:4px 0}details summary{cursor:pointer;font-weight:600;margin:10px 0}code{background:var(--bg);padding:1px 5px;border-radius:4px}.note.ok{color:var(--ok)}.note.bad{color:var(--bad)}
 body.is-home aside,body.is-home #bZoomIn,body.is-home #bZoomOut,body.is-home #bUndo,body.is-home #bSave,body.is-home #bShare,body.is-home #bHome{display:none!important}
 body.is-home .work{grid-template-columns:1fr}
 @media(max-width:860px){body.is-home #viewer{height:auto;overflow:visible}}
@@ -263,6 +264,23 @@ table.rg{width:100%}table.rg td.num{text-align:right}table.rg tr.tot td{font-wei
         </div></section>
       <section class="hsec"><h2>Mis documentos</h2><div id="homeDocs"></div>
         <p class="note">Se guardan automáticamente solo en este dispositivo. Exporta a Word, Excel, PowerPoint o PDF para compartirlos o guardarlos fuera.</p></section>
+      <section class="hsec" id="gdBox"><h2>Sincronizar con Google Drive</h2>
+        <p class="note" id="gdState"></p>
+        <div class="row"><button class="pri" id="gdSync">Conectar y sincronizar ahora</button></div>
+        <label class="chk"><input type="checkbox" id="gdAuto"> Sincronizar automáticamente al guardar (tras conectar en esta sesión)</label>
+        <p class="note">Tus documentos se guardan en la carpeta «Lector y oficina» de tu Drive y se descargan en tus otros dispositivos al sincronizar. La app solo puede ver los archivos que ella misma crea; el resto de tu Drive queda fuera de su alcance.</p>
+        <details id="gdSetup"><summary>Configurar (una sola vez)</summary>
+          <ol class="note steps">
+            <li>Entra en console.cloud.google.com con tu cuenta de Google y crea un proyecto (p. ej. «Lector oficina»).</li>
+            <li>«APIs y servicios» → «Biblioteca» → activa <b>Google Drive API</b>.</li>
+            <li>«Google Auth Platform» (pantalla de consentimiento) → tipo <b>Externo</b>, nombre de la app y tu correo. En «Público», añade tu Gmail como usuario de prueba.</li>
+            <li>«Clientes» → «Crear cliente» → <b>Aplicación web</b>. En «Orígenes de JavaScript autorizados» añade: <code id="gdOrigin"></code></li>
+            <li>Copia el «ID de cliente» y pégalo aquí.</li>
+          </ol>
+          <label for="gdClient">ID de cliente de Google</label><input type="text" id="gdClient" placeholder="123456-abc.apps.googleusercontent.com" autocomplete="off">
+          <div class="row" style="margin-top:8px"><button id="gdSave">Guardar</button></div>
+        </details>
+      </section>
     </div></div>
     <div id="pages"></div>
     <div id="docview" class="hide" data-th="claro"><div id="docInner"></div></div>
@@ -419,6 +437,7 @@ table.rg{width:100%}table.rg td.num{text-align:right}table.rg tr.tot td{font-wei
 <script src="convert.js"></script>
 <script src="calc.js"></script>
 <script src="office.js"></script>
+<script src="sync.js"></script>
 <script>if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body>
 </html>
