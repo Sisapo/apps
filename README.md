@@ -4,4 +4,4 @@ Colección de aplicaciones web instalables (PWA), publicadas con GitHub Pages.
 
 | App | Carpeta | Descripción |
 | --- | --- | --- |
-| Lector PDF con firma | [`lector-pdf-firma/`](lector-pdf-firma/) | Lector de PDF con firma electrónica (certificado .p12/.pfx), verificación de firmas, OCR y edición que respeta las firmas existentes. |
+| Lector universal | [`lector-pdf-firma/`](lector-pdf-firma/) | Lector sin anuncios de PDF (firma con certificado, verificación, OCR, edición que respeta firmas), Word, Excel/CSV, PowerPoint, OpenDocument, EPUB, RTF, texto y cómics/manga (CBZ, CBR, CB7, CBT). |

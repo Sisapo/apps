@@ -1,7 +1,7 @@
 {
-  "name": "Lector PDF con firma",
-  "short_name": "PDF Firma",
-  "description": "Lector de PDF con OCR, firma electrónica con certificado y edición que respeta las firmas existentes.",
+  "name": "Lector universal: PDF, documentos y cómics",
+  "short_name": "Lector",
+  "description": "Lector sin anuncios de PDF (con firma y edición), Word, Excel, CSV, PowerPoint, OpenDocument, EPUB, texto y cómics/manga (CBZ, CBR). Funciona sin conexión.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
@@ -9,9 +9,147 @@
   "background_color": "#e9eaec",
   "theme_color": "#ff4f00",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
-  "file_handlers": [{ "action": "./", "accept": { "application/pdf": [".pdf"] } }]
+  "file_handlers": [
+    {
+      "action": "./",
+      "accept": {
+        "application/pdf": [
+          ".pdf"
+        ],
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document": [
+          ".docx"
+        ],
+        "application/msword": [
+          ".doc"
+        ],
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [
+          ".xlsx"
+        ],
+        "application/vnd.ms-excel": [
+          ".xls"
+        ],
+        "text/csv": [
+          ".csv",
+          ".tsv"
+        ],
+        "application/vnd.openxmlformats-officedocument.presentationml.presentation": [
+          ".pptx"
+        ],
+        "application/vnd.ms-powerpoint": [
+          ".ppt"
+        ],
+        "application/vnd.oasis.opendocument.text": [
+          ".odt"
+        ],
+        "application/vnd.oasis.opendocument.spreadsheet": [
+          ".ods"
+        ],
+        "application/vnd.oasis.opendocument.presentation": [
+          ".odp"
+        ],
+        "application/epub+zip": [
+          ".epub"
+        ],
+        "application/rtf": [
+          ".rtf"
+        ],
+        "text/plain": [
+          ".txt",
+          ".log",
+          ".md"
+        ],
+        "application/json": [
+          ".json"
+        ],
+        "application/vnd.comicbook+zip": [
+          ".cbz"
+        ],
+        "application/vnd.comicbook-rar": [
+          ".cbr"
+        ],
+        "application/x-cb7": [
+          ".cb7"
+        ],
+        "application/x-cbt": [
+          ".cbt"
+        ]
+      }
+    }
+  ],
+  "share_target": {
+    "action": "./share-target",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "files": [
+        {
+          "name": "file",
+          "accept": [
+            "application/pdf",
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "application/msword",
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "application/vnd.ms-excel",
+            "text/csv",
+            "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+            "application/vnd.ms-powerpoint",
+            "application/vnd.oasis.opendocument.text",
+            "application/vnd.oasis.opendocument.spreadsheet",
+            "application/vnd.oasis.opendocument.presentation",
+            "application/epub+zip",
+            "application/rtf",
+            "text/plain",
+            "application/json",
+            "application/vnd.comicbook+zip",
+            "application/vnd.comicbook-rar",
+            "application/x-cb7",
+            "application/x-cbt",
+            ".pdf",
+            ".docx",
+            ".doc",
+            ".xlsx",
+            ".xls",
+            ".csv",
+            ".tsv",
+            ".pptx",
+            ".ppt",
+            ".odt",
+            ".ods",
+            ".odp",
+            ".epub",
+            ".rtf",
+            ".txt",
+            ".log",
+            ".md",
+            ".json",
+            ".cbz",
+            ".cbr",
+            ".cb7",
+            ".cbt",
+            "image/*",
+            "application/zip",
+            "application/x-rar-compressed",
+            "application/octet-stream"
+          ]
+        }
+      ]
+    }
+  }
 }

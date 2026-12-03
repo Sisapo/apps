@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lector PDF con firma</title>
+<title>Lector universal</title>
 <link rel="icon" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#ff4f00">
@@ -82,6 +82,53 @@ footer.err{color:var(--bad)}footer.okk{color:var(--ok)}
 .dlg .box{background:var(--card);border-radius:12px;padding:18px;width:min(520px,100%);max-height:90vh;overflow:auto}
 .dlg h4{margin:0 0 8px;font-size:18px}
 .fontinfo{font-size:13px;background:var(--bg);border-radius:8px;padding:8px 10px}
+
+/* modos */
+body.mode-doc .pdf-only{display:none!important}body:not(.mode-doc) .doc-only{display:none!important}
+body:not(.is-docx) .doc-docx{display:none!important}
+#docview{max-width:100%}#docInner{margin:0 auto}
+#docview .reader{max-width:72ch;margin:0 auto;padding:28px clamp(16px,4vw,44px);background:#fff;color:#1b1c1e;font:17px/1.65 Georgia,"Times New Roman",serif;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+#docview .reader p{margin:0 0 1em;white-space:pre-wrap}#docview .reader img{max-width:100%;height:auto}
+#docview .reader.code{font:14px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;max-width:110ch}
+#docview .reader h1,#docview .reader h2,#docview .reader h3{font-family:Geist,system-ui,sans-serif;line-height:1.2}
+#docview .reader table,.xl{border-collapse:collapse;font:14px/1.4 Geist,system-ui,sans-serif}
+#docview .reader td,#docview .reader th,.xl td,.xl th{border:1px solid #c9ccd1;padding:4px 8px;vertical-align:top}
+#docview .chapter+.chapter{margin-top:18px}.booktitle{text-align:center;font-size:28px}
+#docview .slide{border-top:1px solid #ddd;padding-top:10px;margin-top:16px}
+.sheettabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:8px;position:sticky;left:0}
+.sheettabs button{flex:none;min-height:36px}.sheettabs button.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.tablewrap{overflow:auto;background:#fff;color:#1b1c1e;border-radius:6px;max-height:calc(100vh - 220px)}
+.xl tr:first-child td{position:sticky;top:0;background:#f1f2f4;font-weight:600}
+.xl td{white-space:nowrap;text-align:left}
+.docxbox .docx-wrapper{background:transparent!important;padding:0!important}
+.docxbox section.docx{box-shadow:0 1px 3px rgba(0,0,0,.2)!important;margin:0 auto 16px!important}
+.docxbox.reflow section.docx{width:auto!important;min-height:0!important;max-width:80ch;padding:24px clamp(14px,4vw,40px)!important}
+.pptxbox{display:flex;flex-direction:column;align-items:center;gap:14px}
+.pptxbox > div{max-width:100%}
+#docview[data-th=sepia] #docInner{filter:sepia(.45) brightness(.96) contrast(.97)}
+#docview[data-th=oscuro] #docInner{filter:invert(.9) hue-rotate(180deg)}
+#docview[data-th=oscuro] #docInner img,#docview[data-th=oscuro] #docInner canvas,#docview[data-th=oscuro] #docInner video{filter:invert(1) hue-rotate(180deg)}
+mark.hit{background:#ffe066;color:inherit;border-radius:2px}mark.hit.cur{background:var(--acc);color:#fff}
+/* cómic */
+#comic{position:fixed;inset:0;z-index:30;background:#0b0b0c;color:#eee;display:grid;grid-template-rows:auto 1fr auto}
+#comic.hide{display:none}
+.cx-top,.cx-bot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 10px;background:rgba(20,21,23,.92);transition:opacity .2s}
+#comic.noui .cx-top,#comic.noui .cx-bot{opacity:0;pointer-events:none;position:absolute;left:0;right:0}
+#comic.noui .cx-top{top:0}#comic.noui .cx-bot{bottom:0}
+.cx-top button,.cx-top select{background:#1d1f22;color:#eee;border-color:#3a3d42;min-height:38px;width:auto;flex:none}
+@media(max-width:600px){#cxFull{display:none}.cx-top{gap:6px}.cx-top button,.cx-top select{padding:0 8px;font-size:14px}}
+#cxTitle{flex:1;min-width:8ch;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#cxPage{font-variant-numeric:tabular-nums;color:#bbb}
+.cx-bot input{width:100%;accent-color:var(--acc)}
+.cx-stage{overflow:auto;display:flex;justify-content:center;align-items:flex-start;touch-action:pan-x pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.cx-stage img{display:block;-webkit-user-drag:none}
+.cx-stage.fit-height:not(.m-strip){align-items:center}
+.cx-stage.fit-height:not(.m-strip) img{max-height:100%;max-width:100%;object-fit:contain}
+.cx-stage.m-double.fit-height img{max-width:50%}
+.cx-stage.fit-width:not(.m-strip) img{width:100%;height:auto}
+.cx-stage.m-double.fit-width img{width:50%}
+.cx-stage.m-strip{flex-direction:column;align-items:center}
+.cx-stage.m-strip img{width:min(100%,900px);height:auto}
+body.comic-open{overflow:hidden}
 .hide{display:none!important}
 @media(max-width:860px){body{overflow:auto}.app{height:auto;min-height:100%}.work{grid-template-columns:1fr}#viewer{height:62vh}aside{border-left:0;border-top:1px solid var(--line)}.pane{max-height:none}}
 @media(prefers-reduced-motion:no-preference){.pg{transition:box-shadow .2s}}
@@ -90,37 +137,53 @@ footer.err{color:var(--bad)}footer.okk{color:var(--ok)}
 <body>
 <div class="app">
 <header>
-  <h1>Lector PDF <b>·</b> firma</h1>
+  <h1>Lector <b>·</b> PDF y documentos</h1>
   <button class="pri" id="bOpen">Abrir</button>
-  <input type="file" id="fOpen" accept="application/pdf,.pdf,image/png,image/jpeg" class="hide">
+  <input type="file" id="fOpen" accept=".pdf,.docx,.docm,.dotx,.doc,.xlsx,.xlsm,.xls,.xlsb,.ods,.csv,.tsv,.pptx,.ppsx,.pptm,.ppt,.odt,.odp,.rtf,.txt,.md,.markdown,.json,.xml,.html,.htm,.log,.epub,.cbz,.cbr,.cb7,.cbt,.zip,.rar,.srt,.yaml,.yml,image/png,image/jpeg,application/pdf" class="hide">
   <span class="fname" id="fname"></span>
   <span class="sp"></span>
   <button id="bZoomOut" title="Reducir" aria-label="Reducir">−</button>
   <button id="bZoomIn" title="Ampliar" aria-label="Ampliar">+</button>
   <button id="bInstall" class="hide">Instalar app</button>
-  <button id="bUndo" disabled>Deshacer</button>
+  <button id="bUndo" class="pdf-only" disabled>Deshacer</button>
   <button id="bShare" class="hide" disabled>Compartir</button>
-  <button class="acc" id="bSave" disabled>Descargar PDF</button>
+  <button class="acc pdf-only" id="bSave" disabled>Descargar PDF</button>
 </header>
 <div class="work">
   <main id="viewer">
     <div class="empty" id="empty"><div class="drop" id="drop">
-      <h2>Abre un PDF para leerlo, firmarlo o editarlo</h2>
-      <p>También imágenes JPG o PNG (se convierten en PDF). Todo se procesa en tu dispositivo y funciona sin conexión; solo el OCR con Gemini envía la página a Google.</p>
+      <h2>Abre cualquier documento para leerlo sin anuncios</h2>
+      <p>PDF (con firma y edición), Word, Excel, CSV, PowerPoint, OpenDocument, EPUB, RTF, texto, Markdown, HTML y JSON. Cómics y manga en CBZ, CBR, CB7 y CBT. Todo se procesa en tu dispositivo y funciona sin conexión.</p>
       <button class="pri" id="bOpen2">Elegir archivo</button>
       <p class="note" style="margin-top:14px">o arrástralo aquí</p>
     </div></div>
     <div id="pages"></div>
+    <div id="docview" class="hide" data-th="claro"><div id="docInner"></div></div>
   </main>
   <aside>
     <nav class="tabs" id="tabs">
-      <button data-t="firmas" class="on">Firmas</button>
-      <button data-t="anotar">Anotar</button>
-      <button data-t="texto">Editar texto</button>
-      <button data-t="paginas">Páginas</button>
-      <button data-t="form">Formulario</button>
+      <button data-t="lectura">Lectura</button>
+      <button data-t="firmas" class="on pdf-only">Firmas</button>
+      <button data-t="anotar" class="pdf-only">Anotar</button>
+      <button data-t="texto" class="pdf-only">Editar texto</button>
+      <button data-t="paginas" class="pdf-only">Páginas</button>
+      <button data-t="form" class="pdf-only">Formulario</button>
       <button data-t="ia">OCR e IA</button>
     </nav>
+    <div class="pane hide" id="p-lectura">
+      <h3>Documento</h3>
+      <div id="docInfo" class="note">Abre un archivo.</div>
+      <h3>Tamaño del texto</h3>
+      <div class="row"><button id="bTxtMinus" aria-label="Reducir texto">A−</button><span id="zoomVal" style="flex:0 0 64px;text-align:center">100 %</span><button id="bTxtPlus" aria-label="Ampliar texto">A+</button><button id="bTxtFit">Ajustar</button></div>
+      <h3>Tema de lectura</h3>
+      <div class="row" id="themes"><button data-th="claro" class="on">Claro</button><button data-th="sepia">Sepia</button><button data-th="oscuro">Oscuro</button></div>
+      <label class="chk doc-docx"><input type="checkbox" id="cReflow"> Texto adaptado a la pantalla (sin páginas)</label>
+      <label class="chk pdf-only"><input type="checkbox" id="cPdfText"> Ver el PDF como texto adaptable</label>
+      <p class="note pdf-only">Útil en el móvil cuando la letra del PDF es pequeña. Si la página es escaneada, usa antes el OCR.</p>
+      <h3>Buscar</h3>
+      <div class="row"><input type="text" id="tFind" placeholder="Palabra o frase" enterkeyhint="search"><button id="bFindPrev" aria-label="Anterior" style="flex:0 0 auto">↑</button><button id="bFindNext" aria-label="Siguiente" style="flex:0 0 auto">↓</button></div>
+      <div id="findInfo" class="note"></div>
+    </div>
     <div class="pane" id="p-firmas">
       <h3>Firmas del documento</h3>
       <div id="sigList" class="note">Abre un documento para ver sus firmas.</div>
@@ -189,14 +252,14 @@ footer.err{color:var(--bad)}footer.okk{color:var(--ok)}
       <label for="sEngine">Motor</label>
       <select id="sEngine"><option value="local">Local, sin conexión (Tesseract · español e inglés)</option><option value="gemini">IA Gemini: manuscrita, planos y tablas (requiere clave)</option></select>
       <p class="note" id="engNote">El motor local reconoce texto impreso sin enviar nada fuera del dispositivo. La primera vez descarga unos 13 MB y después funciona sin conexión.</p>
-      <div class="row"><button class="pri" id="bOcr">Reconocer página visible</button><button id="bOcrAll">Todas las escaneadas</button></div>
+      <div class="row pdf-only"><button class="pri" id="bOcr">Reconocer página visible</button><button id="bOcrAll">Todas las escaneadas</button></div>
       <div id="ocrState" class="note"></div>
       <div id="ocrOut" class="out hide"></div>
       <div class="row" style="margin-top:8px"><button id="bCopy" class="hide">Copiar texto</button><button id="bTxt" class="hide">Descargar .txt</button></div>
       <h3>Preguntar sobre el documento (Gemini)</h3>
       <div id="chat"></div>
       <textarea id="tAsk" placeholder="Ej.: resume las obligaciones del punto 4, o explícame esta tabla"></textarea>
-      <label class="chk"><input type="checkbox" id="cAskImg" checked> Incluir imagen de la página visible</label>
+      <label class="chk pdf-only"><input type="checkbox" id="cAskImg" checked> Incluir imagen de la página visible</label>
       <div class="row" style="margin-top:8px"><button class="pri" id="bAsk">Preguntar</button></div>
       <h3>Ajustes de Gemini</h3>
       <label for="tKey">Clave de API de Gemini</label><input type="password" id="tKey" autocomplete="off" placeholder="Pega aquí tu clave">
@@ -209,6 +272,13 @@ footer.err{color:var(--bad)}footer.okk{color:var(--ok)}
 <footer id="status">Listo.</footer>
 </div>
 
+<div id="comic" class="hide" role="dialog" aria-label="Lector de cómics">
+  <div class="cx-top"><button id="cxClose" aria-label="Cerrar">✕</button><span id="cxTitle"></span><span id="cxPage"></span>
+    <select id="cxMode" aria-label="Modo de lectura"><option value="single">Una página</option><option value="double">Doble página</option><option value="strip">Tira vertical</option></select>
+    <button id="cxDir"></button><button id="cxFit"></button><button id="cxFull">Pantalla completa</button></div>
+  <div id="cxStage" class="cx-stage"></div>
+  <div class="cx-bot"><input type="range" id="cxSlider" min="1" value="1" aria-label="Ir a la página"></div>
+</div>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="box">
   <h4 id="dlgT"></h4><div id="dlgB"></div>
   <div class="row" style="margin-top:14px;justify-content:flex-end"><button id="dlgNo" style="flex:0 0 auto">Cancelar</button><button class="pri" id="dlgYes" style="flex:0 0 auto">Aceptar</button></div>
@@ -219,6 +289,14 @@ footer.err{color:var(--bad)}footer.okk{color:var(--ok)}
 <script src="pdf-lib.min.js"></script>
 <script src="forge.min.js"></script>
 <script src="core.js"></script>
+<script src="lib/jszip.min.js"></script>
+<script src="lib/purify.min.js"></script>
+<script src="lib/marked.umd.js"></script>
+<script src="lib/docx-preview.min.js"></script>
+<script src="lib/xlsx.full.min.js"></script>
+<script src="lib/pptx-preview.umd.js"></script>
+<script src="docs.js"></script>
+<script src="comic.js"></script>
 <script src="app.js"></script>
 <script>if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body>
