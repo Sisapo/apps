@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lector PDF con firma</title>
+<link rel="icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ff4f00">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: herramienta de trabajo, precisa y sobria; avisos claros cuando algo afecta a la validez legal.
+   IDEA: mesa de visado — el documento en el centro, el sello y la regla a un lado.
+   PICTURE: el propio PDF a tamaño real; las zonas protegidas se ven rayadas sobre la página.
+   COLOUR and TYPE: aluminio #e9eaec, negro, naranja #ff4f00 como puntero; noche #141517. Geist.
+   LAYOUT: visor a la izquierda, panel de herramientas a la derecha; en móvil, panel debajo. */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#ffffff,#1d1f22);--ink:light-dark(#111214,#eceef1);--mute:light-dark(#5b6068,#9aa0a8);--line:light-dark(#cfd2d6,#30343a);--acc:#ff4f00;--ok:light-dark(#0f7a3d,#4cc67f);--warn:light-dark(#9a5b00,#ffb547);--bad:light-dark(#b3261e,#ff7a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Geist,system-ui,sans-serif;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+button:hover{border-color:var(--ink)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}button.acc{background:var(--acc);color:#fff;border-color:var(--acc)}
+button[disabled]{opacity:.45;cursor:not-allowed}
+button.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+input[type=text],input[type=password],input[type=number],select,textarea{width:100%;min-height:40px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:16px}
+textarea{min-height:90px;resize:vertical}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+label.chk{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:14px}
+.app{display:grid;grid-template-rows:auto 1fr auto;height:100%}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--card)}
+header h1{font-size:17px;margin:0 10px 0 0;font-weight:700;letter-spacing:-.01em}
+header h1 b{color:var(--acc)}
+header .sp{flex:1}
+.fname{color:var(--mute);font-size:13px;max-width:30ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 360px;min-height:0}
+#viewer{overflow:auto;padding:18px;position:relative}
+#pages{display:flex;flex-direction:column;align-items:center;gap:18px}
+.pg{position:relative;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2),0 6px 20px rgba(0,0,0,.08)}
+.pg canvas{display:block;width:100%;height:100%}
+.pg .ov{position:absolute;inset:0;touch-action:none}
+.pg .num{position:absolute;left:-2px;top:-20px;font-size:12px;color:var(--mute)}
+.zone{position:absolute;background:repeating-linear-gradient(45deg,rgba(255,79,0,.18) 0 6px,transparent 6px 12px);border:1px dashed var(--acc);pointer-events:none}
+.zone span{position:absolute;top:2px;left:2px;font-size:10px;background:var(--acc);color:#fff;padding:0 4px;border-radius:3px;white-space:nowrap}
+.sel{position:absolute;border:2px solid var(--acc);background:rgba(255,79,0,.08);pointer-events:none}
+.tbox{position:absolute;border:1px solid rgba(255,79,0,.55);background:rgba(255,79,0,.06);cursor:text}
+.tbox:hover{background:rgba(255,79,0,.22)}
+.tbox.lock{border-color:#888;background:rgba(120,120,120,.12);cursor:not-allowed}
+.mode-draw .ov{cursor:crosshair}
+.empty{display:grid;place-items:center;height:100%;text-align:center}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:40px 28px;max-width:520px;background:var(--card)}
+.drop h2{font-size:28px;line-height:1.1;margin:0 0 10px;text-wrap:balance}
+.drop p{color:var(--mute);margin:0 0 18px}
+.drop.hot{border-color:var(--acc)}
+aside{border-left:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;min-height:0}
+.tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--line);flex:none}
+.tabs button{flex:none;border:0;border-radius:0;background:none;padding:0 12px;min-height:44px;white-space:nowrap;color:var(--mute);border-bottom:2px solid transparent}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--acc);box-shadow:none}
+.pane{padding:14px 16px 24px;overflow:auto;flex:1}
+.pane h3{font-size:15px;margin:16px 0 6px}.pane h3:first-child{margin-top:0}
+.note{font-size:13px;color:var(--mute);margin:6px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 auto}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.card{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0}
+.st{display:inline-block;font-size:12px;font-weight:500;padding:1px 8px;border-radius:99px;border:1px solid currentColor}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+#pad{width:100%;height:150px;background:#fff;border:1px solid var(--line);border-radius:8px;touch-action:none;display:block}
+#sigPreview{max-height:60px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:4px}
+.out{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:14px;max-height:340px;overflow:auto}
+.msg{margin:8px 0;padding:8px 10px;border-radius:8px;background:var(--bg)}
+.msg.u{border-left:3px solid var(--acc)}
+footer{padding:6px 14px;border-top:1px solid var(--line);font-size:13px;color:var(--mute);background:var(--card);min-height:32px}
+footer.err{color:var(--bad)}footer.okk{color:var(--ok)}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;padding:16px;z-index:20}
+.dlg.open{display:grid}
+.dlg .box{background:var(--card);border-radius:12px;padding:18px;width:min(520px,100%);max-height:90vh;overflow:auto}
+.dlg h4{margin:0 0 8px;font-size:18px}
+.fontinfo{font-size:13px;background:var(--bg);border-radius:8px;padding:8px 10px}
+.hide{display:none!important}
+@media(max-width:860px){body{overflow:auto}.app{height:auto;min-height:100%}.work{grid-template-columns:1fr}#viewer{height:62vh}aside{border-left:0;border-top:1px solid var(--line)}.pane{max-height:none}}
+@media(prefers-reduced-motion:no-preference){.pg{transition:box-shadow .2s}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <h1>Lector PDF <b>·</b> firma</h1>
+  <button class="pri" id="bOpen">Abrir</button>
+  <input type="file" id="fOpen" accept="application/pdf,.pdf,image/png,image/jpeg" class="hide">
+  <span class="fname" id="fname"></span>
+  <span class="sp"></span>
+  <button id="bZoomOut" title="Reducir" aria-label="Reducir">−</button>
+  <button id="bZoomIn" title="Ampliar" aria-label="Ampliar">+</button>
+  <button id="bInstall" class="hide">Instalar app</button>
+  <button id="bUndo" disabled>Deshacer</button>
+  <button id="bShare" class="hide" disabled>Compartir</button>
+  <button class="acc" id="bSave" disabled>Descargar PDF</button>
+</header>
+<div class="work">
+  <main id="viewer">
+    <div class="empty" id="empty"><div class="drop" id="drop">
+      <h2>Abre un PDF para leerlo, firmarlo o editarlo</h2>
+      <p>También imágenes JPG o PNG (se convierten en PDF). Todo se procesa en tu dispositivo y funciona sin conexión; solo el OCR con Gemini envía la página a Google.</p>
+      <button class="pri" id="bOpen2">Elegir archivo</button>
+      <p class="note" style="margin-top:14px">o arrástralo aquí</p>
+    </div></div>
+    <div id="pages"></div>
+  </main>
+  <aside>
+    <nav class="tabs" id="tabs">
+      <button data-t="firmas" class="on">Firmas</button>
+      <button data-t="anotar">Anotar</button>
+      <button data-t="texto">Editar texto</button>
+      <button data-t="paginas">Páginas</button>
+      <button data-t="form">Formulario</button>
+      <button data-t="ia">OCR e IA</button>
+    </nav>
+    <div class="pane" id="p-firmas">
+      <h3>Firmas del documento</h3>
+      <div id="sigList" class="note">Abre un documento para ver sus firmas.</div>
+      <h3>Zonas protegidas</h3>
+      <label class="chk"><input type="checkbox" id="cBands" checked> Proteger bandas laterales detectadas (CSV, sellos)</label>
+      <label class="chk"><input type="checkbox" id="cFixed"> Proteger siempre los márgenes laterales</label>
+      <div class="row"><label style="flex:0 0 auto;margin:0">Ancho (mm)</label><input type="number" id="nFixed" value="15" min="3" max="60" style="max-width:90px"></div>
+      <p class="note">Las zonas rayadas en naranja no admiten anotaciones ni ediciones. Los campos de firma existentes se protegen siempre.</p>
+      <h3>Firma manuscrita</h3>
+      <canvas id="pad" width="600" height="220" aria-label="Zona para dibujar la firma"></canvas>
+      <div class="row" style="margin-top:8px"><button id="bPadClear">Borrar</button><button id="bPadImg">Subir imagen</button><button class="pri" id="bPadSave">Guardar firma</button></div>
+      <input type="file" id="fSigImg" accept="image/png,image/jpeg" class="hide">
+      <div class="row" style="margin-top:8px"><img id="sigPreview" alt="Firma guardada" class="hide"><button id="bPlaceStamp" disabled>Colocar en el PDF</button></div>
+      <p class="note">Se inserta como anotación: no invalida firmas digitales previas. No tiene validez criptográfica por sí sola.</p>
+      <h3>Firma con certificado (.p12 / .pfx)</h3>
+      <input type="file" id="fP12" accept=".p12,.pfx,application/x-pkcs12" class="hide">
+      <div class="row"><button id="bP12">Elegir certificado</button></div>
+      <label for="tPass">Contraseña del certificado</label>
+      <input type="password" id="tPass" autocomplete="off">
+      <div class="row" style="margin-top:8px"><button id="bP12Load">Cargar certificado</button></div>
+      <div id="certInfo" class="note"></div>
+      <label for="tReason">Motivo</label><input type="text" id="tReason" placeholder="Conforme">
+      <label for="tLoc">Lugar</label><input type="text" id="tLoc" placeholder="Malagón (Ciudad Real)">
+      <label class="chk"><input type="checkbox" id="cVisible" checked> Firma visible (arrastra un recuadro en la página)</label>
+      <label class="chk"><input type="checkbox" id="cWithImg" checked> Incluir mi firma manuscrita en el recuadro</label>
+      <div class="row" style="margin-top:10px"><button class="acc" id="bSign" disabled>Firmar documento</button></div>
+      <p class="note">Firma PAdES básica (adbe.pkcs7.detached, SHA-256) añadida como revisión incremental: las firmas anteriores siguen siendo válidas. Sin sello de tiempo. La contraseña y la clave no salen de tu dispositivo.</p>
+    </div>
+    <div class="pane hide" id="p-anotar">
+      <h3>Herramientas (conservan las firmas)</h3>
+      <div class="tools">
+        <button data-tool="freetext">Texto</button>
+        <button data-tool="highlight">Resaltado</button>
+        <button data-tool="note">Nota</button>
+        <button data-tool="whiteout">Tapar con texto</button>
+      </div>
+      <label for="tAnn">Texto</label><textarea id="tAnn" placeholder="Escribe el texto y después arrastra un recuadro en la página"></textarea>
+      <div class="row"><div><label for="sFam">Letra</label><select id="sFam"><option value="sans">Sin serifa (Helvetica/Arial)</option><option value="serif">Con serifa (Times)</option><option value="mono">Monoespaciada (Courier)</option></select></div><div style="max-width:90px"><label for="nSize">Tamaño</label><input type="number" id="nSize" value="11" min="4" max="72"></div><div style="max-width:70px"><label for="cColor">Color</label><input type="color" id="cColor" value="#1a1a1a" style="width:100%;height:40px;border:0;background:none"></div></div>
+      <div class="row"><label class="chk"><input type="checkbox" id="cBold"> Negrita</label><label class="chk"><input type="checkbox" id="cItal"> Cursiva</label></div>
+      <p class="note" id="toolHint">Elige una herramienta y arrastra sobre la página.</p>
+    </div>
+    <div class="pane hide" id="p-texto">
+      <h3>Editar texto existente</h3>
+      <div class="row"><button id="bEditMode">Activar selección de texto</button></div>
+      <p class="note">Toca una línea del documento para cambiarla. Se detecta su tipo de letra y tamaño y se sustituye por la fuente estándar más parecida.</p>
+      <h3>Tipos de letra de la página visible</h3>
+      <div id="fontList" class="note">—</div>
+      <p class="note">En páginas escaneadas no hay texto editable: usa «OCR e IA» para reconocerlo.</p>
+    </div>
+    <div class="pane hide" id="p-paginas">
+      <h3>Páginas</h3>
+      <div class="row"><button id="bAddBlank">Añadir página en blanco</button><button id="bAddPdf">Insertar PDF</button><button id="bAddImg">Insertar imagen</button></div>
+      <input type="file" id="fAddPdf" accept="application/pdf,.pdf" class="hide"><input type="file" id="fAddImg" accept="image/png,image/jpeg" class="hide">
+      <label for="nAfter">Insertar después de la página</label><input type="number" id="nAfter" value="1" min="0">
+      <div id="pageList"></div>
+      <p class="note">Añadir páginas se guarda como revisión nueva. Girar o eliminar páginas ya firmadas hace que las firmas previas aparezcan como «documento modificado tras la firma».</p>
+    </div>
+    <div class="pane hide" id="p-form">
+      <h3>Campos de formulario</h3>
+      <div id="formFields" class="note">Sin campos.</div>
+      <div class="row" style="margin-top:10px"><button class="pri" id="bFormSave" disabled>Guardar campos</button></div>
+      <p class="note">Rellenar formularios es un cambio permitido tras firmar.</p>
+    </div>
+    <div class="pane hide" id="p-ia">
+      <h3>Reconocimiento de texto (OCR)</h3>
+      <label for="sEngine">Motor</label>
+      <select id="sEngine"><option value="local">Local, sin conexión (Tesseract · español e inglés)</option><option value="gemini">IA Gemini: manuscrita, planos y tablas (requiere clave)</option></select>
+      <p class="note" id="engNote">El motor local reconoce texto impreso sin enviar nada fuera del dispositivo. La primera vez descarga unos 13 MB y después funciona sin conexión.</p>
+      <div class="row"><button class="pri" id="bOcr">Reconocer página visible</button><button id="bOcrAll">Todas las escaneadas</button></div>
+      <div id="ocrState" class="note"></div>
+      <div id="ocrOut" class="out hide"></div>
+      <div class="row" style="margin-top:8px"><button id="bCopy" class="hide">Copiar texto</button><button id="bTxt" class="hide">Descargar .txt</button></div>
+      <h3>Preguntar sobre el documento (Gemini)</h3>
+      <div id="chat"></div>
+      <textarea id="tAsk" placeholder="Ej.: resume las obligaciones del punto 4, o explícame esta tabla"></textarea>
+      <label class="chk"><input type="checkbox" id="cAskImg" checked> Incluir imagen de la página visible</label>
+      <div class="row" style="margin-top:8px"><button class="pri" id="bAsk">Preguntar</button></div>
+      <h3>Ajustes de Gemini</h3>
+      <label for="tKey">Clave de API de Gemini</label><input type="password" id="tKey" autocomplete="off" placeholder="Pega aquí tu clave">
+      <label for="tModel">Modelo</label><input type="text" id="tModel" value="gemini-3.6-flash">
+      <div class="row" style="margin-top:8px"><button id="bKeySave">Guardar en este dispositivo</button><button id="bKeyDel">Borrar clave</button></div>
+      <p class="note">Consigue una clave gratuita en aistudio.google.com («Get API key»). Se guarda solo en este dispositivo. Con Gemini, las páginas se envían a Google: no lo uses con documentos confidenciales.</p>
+    </div>
+  </aside>
+</div>
+<footer id="status">Listo.</footer>
+</div>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="box">
+  <h4 id="dlgT"></h4><div id="dlgB"></div>
+  <div class="row" style="margin-top:14px;justify-content:flex-end"><button id="dlgNo" style="flex:0 0 auto">Cancelar</button><button class="pri" id="dlgYes" style="flex:0 0 auto">Aceptar</button></div>
+</div></div>
+
+<script src="pdf.min.js"></script>
+<script src="tesseract/tesseract.min.js"></script>
+<script src="pdf-lib.min.js"></script>
+<script src="forge.min.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+<script>if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
+</body>
+</html>

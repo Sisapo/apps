@@ -1,0 +1,17 @@
+{
+  "name": "Lector PDF con firma",
+  "short_name": "PDF Firma",
+  "description": "Lector de PDF con OCR, firma electrónica con certificado y edición que respeta las firmas existentes.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e9eaec",
+  "theme_color": "#ff4f00",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "file_handlers": [{ "action": "./", "accept": { "application/pdf": [".pdf"] } }]
+}
