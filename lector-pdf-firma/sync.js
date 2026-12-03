@@ -9,7 +9,8 @@
   let token = null, tokenExp = 0, tokenClient = null, folderId = LS.get('kgd-folder'), busy = false;
 
   const say = (t, k) => { const e = $('gdState'); if (e) { e.textContent = t; e.className = 'note ' + (k || ''); } };
-  const clientId = () => (LS.get('kgd-client') || '').trim();
+  const DEFAULT_CLIENT = '102078121311-o18snu4cck8qcqfvqvvh3ev3miasavik.apps.googleusercontent.com'; // proyecto «Lector oficina»
+  const clientId = () => (LS.get('kgd-client') || DEFAULT_CLIENT).trim();
   const connected = () => token && Date.now() < tokenExp - 60000;
 
   function loadGis() {

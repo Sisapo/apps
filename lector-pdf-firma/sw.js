@@ -1,5 +1,5 @@
 /* Caché para uso sin conexión. Sube VERSION al publicar cambios. */
-const VERSION = 'v4';
+const VERSION = 'v5';
 const CORE = ['./', 'index.html', 'app.js', 'core.js', 'docs.js', 'comic.js', 'pdf.min.js', 'pdf.worker.min.js', 'pdf-lib.min.js', 'forge.min.js',
   'tesseract/tesseract.min.js', 'lib/jszip.min.js', 'lib/purify.min.js', 'lib/marked.umd.js', 'lib/docx-preview.min.js', 'lib/xlsx.full.min.js',
   'lib/pptx-preview.umd.js', 'libarchive/libarchive.js', 'libarchive/worker-bundle.js', 'libarchive/libarchive.wasm',
