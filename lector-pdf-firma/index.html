@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lector universal</title>
+<title>Lector y oficina</title>
 <link rel="icon" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#ff4f00">
@@ -129,15 +129,109 @@ mark.hit{background:#ffe066;color:inherit;border-radius:2px}mark.hit.cur{backgro
 .cx-stage.m-strip{flex-direction:column;align-items:center}
 .cx-stage.m-strip img{width:min(100%,900px);height:auto}
 body.comic-open{overflow:hidden}
+
+/* inicio */
+body.is-home aside,body.is-home #bZoomIn,body.is-home #bZoomOut,body.is-home #bUndo,body.is-home #bSave,body.is-home #bShare,body.is-home #bHome{display:none!important}
+body.is-home .work{grid-template-columns:1fr}
+@media(max-width:860px){body.is-home #viewer{height:auto;overflow:visible}}
+.home{max-width:900px;margin:0 auto;padding:8px 4px 40px;text-align:left}
+.hsec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 16px}
+.hsec h2{font-size:22px;margin:0 0 6px}.hsec h3{font-size:15px;margin:16px 0 8px}
+button.big{min-height:48px;padding:0 22px;font-size:16px}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:10px}
+.hnew{min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:500}
+.hic{font-size:26px;line-height:1}
+.hchips{display:flex;flex-wrap:wrap;gap:8px}.hchips button{min-height:38px}
+.hdoc{display:flex;gap:8px;margin:6px 0}.hopen{flex:1;display:flex;gap:12px;align-items:center;text-align:left;min-height:56px}
+.hopen b{display:block}.hopen small{color:var(--mute)}.hdel{flex:none}
+.empty{display:block;height:auto;padding-top:8px}
+/* marco del editor */
+#office{position:fixed;inset:0;z-index:25;background:var(--bg);display:grid;grid-template-rows:auto 1fr}
+#office.hide{display:none}body.office-open{overflow:hidden}
+.of-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--line)}
+#ofTitle{flex:1 1 200px;font-weight:600;max-width:520px}#ofExport{width:auto;flex:none}#ofSaved{min-width:70px}
+#ofBody{min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.tb{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--line);flex:none;scrollbar-width:thin}
+.tb>*{flex:none}.tb button{min-height:38px;padding:0 10px}.tb select{width:auto;min-height:38px}
+.tb .clr{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:38px;min-height:38px;border:1px solid var(--line);border-radius:8px;margin:0;color:var(--ink);font-size:16px;cursor:pointer}
+.tb .clr input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.wcount{color:var(--mute);font-size:13px;margin-left:auto;padding-left:8px}
+/* textos */
+.wscroll{overflow:auto;flex:1;padding:20px 12px 60px}
+.wpage{max-width:794px;min-height:1000px;margin:0 auto;background:#fff;color:#1b1c1e;padding:72px 80px;box-shadow:0 1px 3px rgba(0,0,0,.18),0 8px 30px rgba(0,0,0,.06);font:16px/1.6 Georgia,"Times New Roman",serif;outline:none}
+.wpage h1,.wpage h2,.wpage h3,.wprint h1,.wprint h2,.wprint h3{font-family:Calibri,Geist,system-ui,sans-serif;line-height:1.2}
+.wpage img{max-width:100%;height:auto}
+.wt{border-collapse:collapse;width:100%;margin:8px 0}.wt td,.wt th{border:1px solid #b9bdc3;padding:6px 8px;vertical-align:top;min-width:40px}
+hr.pb{border:0;border-top:2px dashed #c7cbd1;margin:24px 0;position:relative}hr.pb::after{content:"Salto de página";position:absolute;right:0;top:-10px;font:11px Geist,sans-serif;color:#8a9099;background:#fff;padding:0 4px}
+@media(max-width:600px){.wpage{padding:28px 18px;min-height:70vh}.wscroll{padding:8px 0 40px}}
+/* hoja de cálculo */
+.ct-bar{display:flex;gap:8px;align-items:center;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--line);flex:none}
+.ct-ref{flex:none;min-width:64px;font-weight:600;font-variant-numeric:tabular-nums}
+.ct-in{flex:1;font-family:ui-monospace,Consolas,monospace}
+.ct-grid{flex:1;overflow:auto;outline:none;background:#fff}
+table.ct{border-collapse:collapse;table-layout:fixed;font:14px/1.3 Geist,system-ui,sans-serif;color:#1b1c1e}
+table.ct th{position:sticky;top:0;background:#eef0f2;color:#555;font-weight:500;border:1px solid #d5d8dc;height:26px;z-index:1;user-select:none}
+table.ct tbody th{position:sticky;left:0;z-index:1;text-align:center}
+table.ct th.corner{left:0;z-index:2}
+table.ct td{scroll-margin:30px 0 0 48px;border:1px solid #e3e5e8;height:26px;padding:2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:cell}
+table.ct td.num{text-align:right}table.ct td.b{font-weight:700}table.ct td.err{color:#b3261e}
+table.ct td.al-left{text-align:left}table.ct td.al-center{text-align:center}table.ct td.al-right{text-align:right}
+table.ct td.crng{background-color:rgba(255,79,0,.08)!important}table.ct td.csel{outline:2px solid var(--acc);outline-offset:-2px}
+.ct-foot{display:flex;gap:8px;align-items:center;padding:6px 10px;background:var(--card);border-top:1px solid var(--line);flex:none;overflow-x:auto}
+.ct-tabs{display:flex;gap:4px}.ct-tabs button,.ct-foot>button{flex:none;min-height:34px}.ct-tabs button.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);font-weight:600}
+/* presentaciones */
+.sl-wrap{flex:1;display:grid;grid-template-columns:170px minmax(0,1fr);min-height:0}
+.sl-list{overflow:auto;padding:10px;display:flex;flex-direction:column;gap:10px;border-right:1px solid var(--line)}
+.sl-th{position:relative;padding:0;min-height:0;aspect-ratio:16/9;overflow:hidden;border-radius:6px;background:none}
+.sl-th.on{outline:2px solid var(--acc)}.sl-th>span{position:absolute;left:4px;top:2px;z-index:2;font-size:11px;background:rgba(0,0,0,.55);color:#fff;border-radius:4px;padding:0 4px}
+.sl-th .sx{width:960px;height:540px;transform:scale(.155);transform-origin:0 0;pointer-events:none}
+.sl-stage{overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.slide{width:min(960px,100%);aspect-ratio:16/9;container-type:inline-size}
+.slide .sx{width:100%;height:100%}
+#sNotes{max-width:960px;min-height:70px}
+.sx{background:var(--bg);color:var(--fg);position:relative;overflow:hidden;font-family:Calibri,Geist,system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.15);border-radius:4px;display:grid;padding:5.5% 6%;gap:3%;grid-template-rows:auto 1fr;font-size:16px}
+.sx [contenteditable]{outline:none}.sx [contenteditable]:focus{box-shadow:0 0 0 2px var(--ac)}
+.slide .sx,.sx-page .sx{font-size:clamp(9px,1.9cqi,20px)}
+.sx-t{font-weight:700;font-size:2em;line-height:1.1;border-bottom:.12em solid var(--ac);padding-bottom:.25em;align-self:start}
+.sx-b{font-size:1.15em;line-height:1.45}.sx-b ul{margin:0;padding-left:1.2em}.sx-b li{margin:.25em 0}
+.sx-title,.sx-section{align-content:center;text-align:center}.sx-title .sx-t,.sx-section .sx-t{font-size:2.6em;border:0;justify-self:center}
+.sx-title .sx-b{color:var(--fg);opacity:.85;font-size:1.3em}
+.sx-image{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr}.sx-image .sx-t{grid-column:1/3}.sx-i{max-width:100%;max-height:100%;object-fit:contain;align-self:center;justify-self:center}
+.sx-content .sx-i{position:absolute;right:6%;bottom:8%;width:40%;max-height:55%}
+.present{position:fixed;inset:0;z-index:40;background:#000;display:grid;place-items:center;container-type:inline-size}
+.present .sx{width:min(100vw,177.78vh);height:min(56.25vw,100vh);border-radius:0;box-shadow:none;font-size:min(2vw,3.55vh)}
+.pnum{position:absolute;right:12px;bottom:8px;color:#aaa;font-size:13px}
+.sx-print .sx-page{width:960px;height:540px;margin:0 0 12px}.sx-print .sx{width:960px;height:540px;font-size:20px;border-radius:0;box-shadow:none}
+@media(max-width:700px){.sl-wrap{grid-template-columns:1fr;grid-template-rows:auto 1fr}.sl-list{flex-direction:row;border-right:0;border-bottom:1px solid var(--line)}.sl-th{flex:none;width:120px}.sl-th .sx{transform:scale(.125)}}
+/* registros */
+.rg-body{flex:1;overflow:auto;padding:12px}.rg-search{max-width:240px}
+table.rg{width:100%}table.rg td.num{text-align:right}table.rg tr.tot td{font-weight:700;background:#f4f5f7}
+.mini{min-height:32px;padding:0 8px;margin-right:4px}
+.rg-form{max-width:560px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.rg-field{margin:6px 0}.rg-field input,.rg-field select{flex:1 1 140px}
+/* impresión */
+#printArea{display:none}
+@media print{
+  body.printing{overflow:visible!important;height:auto!important;background:#fff!important}
+  body.printing>*:not(#printArea){display:none!important}
+  body.printing #printArea{display:block!important;color:#000}
+  #printArea section.docx{width:auto!important;min-height:0!important;padding:0!important;box-shadow:none!important;margin:0!important}
+  #printArea .reader{box-shadow:none!important;max-width:none!important;padding:0!important}
+  #printArea .sx-page{break-after:page;width:100%;height:auto;aspect-ratio:16/9}#printArea .sx-page .sx{width:100%;height:100%}
+  #printArea table{page-break-inside:auto}#printArea tr{break-inside:avoid}
+  #printArea hr.pb{break-after:page;border:0}#printArea hr.pb::after{display:none}
+}
+.print-sheet{border-collapse:collapse;font:12px/1.35 Geist,system-ui,sans-serif;color:#111}.print-sheet td{border:1px solid #bbb;padding:3px 6px}.print-sheet caption{font-weight:700;text-align:left;padding:4px 0}
 .hide{display:none!important}
 @media(max-width:860px){body{overflow:auto}.app{height:auto;min-height:100%}.work{grid-template-columns:1fr}#viewer{height:62vh}aside{border-left:0;border-top:1px solid var(--line)}.pane{max-height:none}}
 @media(prefers-reduced-motion:no-preference){.pg{transition:box-shadow .2s}}
 </style>
 </head>
-<body>
+<body class="is-home">
 <div class="app">
 <header>
-  <h1>Lector <b>·</b> PDF y documentos</h1>
+  <h1>Lector <b>·</b> oficina</h1>
+  <button id="bHome">Inicio</button>
   <button class="pri" id="bOpen">Abrir</button>
   <input type="file" id="fOpen" accept=".pdf,.docx,.docm,.dotx,.doc,.xlsx,.xlsm,.xls,.xlsb,.ods,.csv,.tsv,.pptx,.ppsx,.pptm,.ppt,.odt,.odp,.rtf,.txt,.md,.markdown,.json,.xml,.html,.htm,.log,.epub,.cbz,.cbr,.cb7,.cbt,.zip,.rar,.srt,.yaml,.yml,image/png,image/jpeg,application/pdf" class="hide">
   <span class="fname" id="fname"></span>
@@ -151,11 +245,24 @@ body.comic-open{overflow:hidden}
 </header>
 <div class="work">
   <main id="viewer">
-    <div class="empty" id="empty"><div class="drop" id="drop">
-      <h2>Abre cualquier documento para leerlo sin anuncios</h2>
-      <p>PDF (con firma y edición), Word, Excel, CSV, PowerPoint, OpenDocument, EPUB, RTF, texto, Markdown, HTML y JSON. Cómics y manga en CBZ, CBR, CB7 y CBT. Todo se procesa en tu dispositivo y funciona sin conexión.</p>
-      <button class="pri" id="bOpen2">Elegir archivo</button>
-      <p class="note" style="margin-top:14px">o arrástralo aquí</p>
+    <div class="empty" id="empty"><div class="home" id="drop">
+      <section class="hsec"><h2>Abrir un archivo</h2>
+        <p class="note">PDF (firmar y editar), Word, Excel, CSV, PowerPoint, OpenDocument, EPUB, texto y cómics/manga. También puedes arrastrarlo aquí.</p>
+        <button class="pri big" id="bOpen2">Elegir archivo</button></section>
+      <section class="hsec"><h2>Crear</h2>
+        <div class="hgrid">
+          <button class="hnew" data-new="text"><span class="hic">📝</span>Documento de texto</button>
+          <button class="hnew" data-new="sheet"><span class="hic">📊</span>Hoja de cálculo</button>
+          <button class="hnew" data-new="slides"><span class="hic">📽️</span>Presentación</button>
+          <button class="hnew" data-new="register"><span class="hic">🗂️</span>Registro / formulario</button>
+        </div>
+        <h3>Plantillas</h3>
+        <div class="hchips">
+          <button data-new="text" data-tpl="informe">Informe</button><button data-new="text" data-tpl="carta">Carta</button><button data-new="text" data-tpl="acta">Acta de reunión</button>
+          <button data-new="sheet" data-tpl="presupuesto">Presupuesto</button><button data-new="register" data-tpl="tareas">Lista de tareas</button><button data-new="register" data-tpl="inventario">Inventario</button>
+        </div></section>
+      <section class="hsec"><h2>Mis documentos</h2><div id="homeDocs"></div>
+        <p class="note">Se guardan automáticamente solo en este dispositivo. Exporta a Word, Excel, PowerPoint o PDF para compartirlos o guardarlos fuera.</p></section>
     </div></div>
     <div id="pages"></div>
     <div id="docview" class="hide" data-th="claro"><div id="docInner"></div></div>
@@ -180,6 +287,10 @@ body.comic-open{overflow:hidden}
       <label class="chk doc-docx"><input type="checkbox" id="cReflow"> Texto adaptado a la pantalla (sin páginas)</label>
       <label class="chk pdf-only"><input type="checkbox" id="cPdfText"> Ver el PDF como texto adaptable</label>
       <p class="note pdf-only">Útil en el móvil cuando la letra del PDF es pequeña. Si la página es escaneada, usa antes el OCR.</p>
+      <h3>Convertir y editar</h3>
+      <div class="row"><button class="pri doc-only" id="bConvPdf">Convertir a PDF</button><button id="bEditDoc">Editar este documento</button></div>
+      <div class="row" style="margin-top:8px"><button id="bPrintDoc">Imprimir / Guardar como PDF</button></div>
+      <p class="note">«Convertir a PDF» lo abre aquí para descargarlo o firmarlo. «Imprimir» genera un PDF con el texto seleccionable desde el diálogo del sistema. «Editar» abre una copia editable (Word, Excel, texto o el texto de un PDF).</p>
       <h3>Buscar</h3>
       <div class="row"><input type="text" id="tFind" placeholder="Palabra o frase" enterkeyhint="search"><button id="bFindPrev" aria-label="Anterior" style="flex:0 0 auto">↑</button><button id="bFindNext" aria-label="Siguiente" style="flex:0 0 auto">↓</button></div>
       <div id="findInfo" class="note"></div>
@@ -275,10 +386,16 @@ body.comic-open{overflow:hidden}
 <div id="comic" class="hide" role="dialog" aria-label="Lector de cómics">
   <div class="cx-top"><button id="cxClose" aria-label="Cerrar">✕</button><span id="cxTitle"></span><span id="cxPage"></span>
     <select id="cxMode" aria-label="Modo de lectura"><option value="single">Una página</option><option value="double">Doble página</option><option value="strip">Tira vertical</option></select>
-    <button id="cxDir"></button><button id="cxFit"></button><button id="cxFull">Pantalla completa</button></div>
+    <button id="cxDir"></button><button id="cxFit"></button><button id="cxFull">Pantalla completa</button><button id="cxPdf">Convertir a PDF</button></div>
   <div id="cxStage" class="cx-stage"></div>
   <div class="cx-bot"><input type="range" id="cxSlider" min="1" value="1" aria-label="Ir a la página"></div>
 </div>
+<div id="office" class="hide">
+  <div class="of-top"><button id="ofBack">← Inicio</button><input type="text" id="ofTitle" aria-label="Título del documento"><span id="ofSaved" class="note"></span>
+    <select id="ofExport" aria-label="Exportar"></select><button id="ofPrint">Imprimir</button></div>
+  <div id="ofBody"></div>
+</div>
+<div id="printArea"></div>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="box">
   <h4 id="dlgT"></h4><div id="dlgB"></div>
   <div class="row" style="margin-top:14px;justify-content:flex-end"><button id="dlgNo" style="flex:0 0 auto">Cancelar</button><button class="pri" id="dlgYes" style="flex:0 0 auto">Aceptar</button></div>
@@ -293,11 +410,15 @@ body.comic-open{overflow:hidden}
 <script src="lib/purify.min.js"></script>
 <script src="lib/marked.umd.js"></script>
 <script src="lib/docx-preview.min.js"></script>
+<script>window.docxPreview = window.docx;</script>
 <script src="lib/xlsx.full.min.js"></script>
 <script src="lib/pptx-preview.umd.js"></script>
 <script src="docs.js"></script>
 <script src="comic.js"></script>
 <script src="app.js"></script>
+<script src="convert.js"></script>
+<script src="calc.js"></script>
+<script src="office.js"></script>
 <script>if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body>
 </html>

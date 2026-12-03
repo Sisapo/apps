@@ -1,0 +1,5 @@
+Librerías de terceros incluidas (todas se ejecutan en el dispositivo):
+- pdf.js (Apache-2.0), pdf-lib (MIT), node-forge (BSD-3/GPL-2), Tesseract.js (Apache-2.0)
+- docx-preview (Apache-2.0), SheetJS Community (Apache-2.0), pptx-preview (MIT), JSZip (MIT/GPL-3), marked (MIT), DOMPurify (Apache-2.0/MPL-2.0)
+- libarchive.js (MIT; libarchive BSD), html2canvas (MIT), docx (MIT), mammoth (BSD-2), PptxGenJS (MIT)
+- HyperFormula (GPL-3.0, usada con la clave «gpl-v3»): por ello esta app se distribuye bajo GPL-3.0.

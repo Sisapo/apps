@@ -71,7 +71,7 @@ drop.addEventListener('dragleave', () => $('drop').classList.remove('hot'));
 drop.addEventListener('drop', e => { e.preventDefault(); $('drop').classList.remove('hot'); const f = e.dataTransfer.files[0]; if (f) openFile(f); });
 
 function setMode(m, kind) {
-  S.mode = m;
+  S.mode = m; document.body.classList.remove('is-home');
   document.body.classList.toggle('mode-doc', m === 'doc');
   document.body.classList.toggle('is-docx', kind === 'docx');
   $('pages').classList.toggle('hide', m === 'doc' || $('cPdfText').checked);
@@ -718,5 +718,17 @@ $('bAsk').onclick = async () => {
   $('bAsk').disabled = false;
 };
 
+window.App = {
+  openFile,
+  state: () => ({ file: S.file, mode: S.mode, bytes: S.bytes, name: S.name }),
+  showHome() {
+    if (window.ComicViewer) ComicViewer.close();
+    if (S.pdf) { try { S.pdf.destroy(); } catch (e) {} } S.pdf = null; S.bytes = null; S.file = null; S.pages = []; S.history = []; S.sigs = [];
+    $('pages').innerHTML = ''; $('docInner').innerHTML = ''; $('cPdfText').checked = false; setMode('pdf');
+    $('empty').classList.remove('hide'); $('fname').textContent = ''; ['bSave', 'bShare', 'bUndo'].forEach(id => $(id).disabled = true);
+    $('sigList').textContent = 'Abre un documento para ver sus firmas.'; $('docInfo').textContent = 'Abre un archivo.';
+    document.body.classList.add('is-home'); window.Office && Office.renderHome && Office.renderHome(); status('Listo.');
+  }
+};
 window.addEventListener('resize', () => { if (S.pdf && S.fit && S.mode !== 'doc') { clearTimeout(window.__rz); window.__rz = setTimeout(buildPages, 250); } });
 }

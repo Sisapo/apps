@@ -57,7 +57,7 @@
   async function renderDocx(buf, host, info, opts) {
     const box = el('div', 'docxbox' + (opts.reflow ? ' reflow' : ''));
     host.appendChild(box);
-    await G.docx.renderAsync(buf, box, null, { inWrapper: true, breakPages: !opts.reflow, ignoreLastRenderedPageBreak: true, renderHeaders: !opts.reflow, renderFooters: !opts.reflow,
+    await (G.docxPreview || G.docx).renderAsync(buf, box, null, { inWrapper: true, breakPages: !opts.reflow, ignoreLastRenderedPageBreak: true, renderHeaders: !opts.reflow, renderFooters: !opts.reflow,
       renderFootnotes: true, renderEndnotes: true, useBase64URL: true, experimental: true });
     info.parts = box.querySelectorAll('section.docx').length;
   }

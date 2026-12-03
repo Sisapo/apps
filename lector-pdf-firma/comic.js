@@ -146,5 +146,7 @@
   }
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', bind) : bind();
 
-  G.ComicViewer = { open, close, isComic };
+  const blobs = () => Promise.all(C.src.names.map(n => C.src.get(n)));
+  const name = () => C ? C.file.name.replace(COMIC, '').replace(/\.(zip|rar|7z)$/i, '') : 'comic';
+  G.ComicViewer = { open, close, isComic, blobs, name };
 })(window);
