@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<title>Licencias · Ultikm</title>
+<link rel="icon" href="icons/icon-192.png">
+<script src="legal-datos.js"></script>
+<style>
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(vendor/fonts/archivo-latin-wdth-normal.woff2) format('woff2')}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#555,#a0a0a0);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:20px max(5vw,16px) 60px;border-top:8px solid var(--red)}
+h1{font:800 clamp(28px,6vw,38px)/1.1 Archivo;font-stretch:112%;margin:8px 0 4px}
+h2{font:800 20px/1.2 Archivo;font-stretch:108%;margin:28px 0 6px;border-top:2px solid var(--ink);padding-top:10px}
+.mut{color:var(--mut);font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+a{color:inherit} .pend{background:light-dark(#fff3c4,#4a3d00)}
+nav{margin-bottom:8px;font-size:14px}
+</style>
+</head>
+<body><main>
+<nav><a href="index.html">← Volver a la app</a></nav>
+
+<h1>Licencias y atribuciones</h1>
+<p><span data-legal="app"></span> © <span data-legal-year></span> <span data-legal="titular"></span>. Todos los derechos reservados.</p>
+<p>La app incluye estos componentes de terceros, alojados junto a la app (sin cargarlos de otros servidores). Sus avisos de licencia completos están en la carpeta <code>vendor/</code>.</p>
+<table>
+<tr><th>Componente</th><th>Uso</th><th>Licencia</th></tr>
+<tr><td>ZXing (@zxing/library 0.21.3)</td><td>Lectura de códigos de barras y QR</td><td>Apache 2.0</td></tr>
+<tr><td>Tesseract.js 5.1.1 y tesseract.js-core 5.1.1</td><td>Lectura de texto de la etiqueta (OCR)</td><td>Apache 2.0</td></tr>
+<tr><td>Datos de idioma español de Tesseract (tessdata, 4.0.0_best_int)</td><td>OCR en español</td><td>Apache 2.0</td></tr>
+<tr><td>Leaflet 1.9.4</td><td>Mapa para fijar puntos</td><td>BSD de 2 cláusulas</td></tr>
+<tr><td>Tipografía Archivo (Omnibus-Type)</td><td>Texto de la app</td><td>SIL Open Font License 1.1</td></tr>
+</table>
+<h2>Datos geográficos</h2>
+<p>• Búsqueda de direcciones con datos © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, disponibles bajo la Open Database License (ODbL). Puedes corregir el mapa en <a href="https://www.openstreetmap.org/fixthemap">openstreetmap.org/fixthemap</a>.<br>
+• Mapa base y ortofoto PNOA: © Instituto Geográfico Nacional, bajo licencia CC BY 4.0 (<a href="https://www.scne.es">scne.es</a>).<br>
+• Navegación: Google Maps, marca de Google LLC, con sus propias condiciones.</p>
+
+<p class="mut">Última revisión: <span data-legal="fechaTextos"></span>. Versión de la app: <span data-legal="version"></span>.</p>
+<p class="mut"><a href="privacidad.html">Privacidad</a> · <a href="aviso-legal.html">Aviso legal</a> · <a href="condiciones.html">Condiciones de uso</a> · <a href="licencias.html">Licencias</a></p>
+</main></body></html>

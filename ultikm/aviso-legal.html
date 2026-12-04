@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<title>Aviso legal · Ultikm</title>
+<link rel="icon" href="icons/icon-192.png">
+<script src="legal-datos.js"></script>
+<style>
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(vendor/fonts/archivo-latin-wdth-normal.woff2) format('woff2')}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#555,#a0a0a0);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:20px max(5vw,16px) 60px;border-top:8px solid var(--red)}
+h1{font:800 clamp(28px,6vw,38px)/1.1 Archivo;font-stretch:112%;margin:8px 0 4px}
+h2{font:800 20px/1.2 Archivo;font-stretch:108%;margin:28px 0 6px;border-top:2px solid var(--ink);padding-top:10px}
+.mut{color:var(--mut);font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+a{color:inherit} .pend{background:light-dark(#fff3c4,#4a3d00)}
+nav{margin-bottom:8px;font-size:14px}
+</style>
+</head>
+<body><main>
+<nav><a href="index.html">← Volver a la app</a></nav>
+
+<h1>Aviso legal</h1>
+<p class="mut">Información general exigida por el art. 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE).</p>
+<h2>Titular</h2>
+<table>
+<tr><th>Titular</th><td><span data-legal="titular"></span></td></tr>
+<tr><th>NIF</th><td><span data-legal="nif"></span></td></tr>
+<tr><th>Domicilio</th><td><span data-legal="domicilio"></span></td></tr>
+<tr><th>Correo electrónico</th><td><span data-legal="email"></span></td></tr>
+<tr><th>Datos registrales</th><td><span data-legal="registro"></span></td></tr>
+<tr><th>Web</th><td><span data-legal="web"></span></td></tr>
+</table>
+<h2>Propiedad intelectual e industrial</h2>
+<p>El programa <span data-legal="app"></span>, su código, diseño, textos e iconos son obra de su titular y están protegidos por el Real Decreto Legislativo 1/1996, Ley de Propiedad Intelectual (arts. 10.1.i y 95 a 104). Quedan reservados todos los derechos: no se permite copiar, modificar, descompilar ni distribuir la app salvo en los casos que permite la ley (art. 100 LPI) o con autorización escrita.</p>
+<p>Los componentes de terceros conservan sus propias licencias, indicadas en <a href="licencias.html">Licencias</a>.</p>
+<h2>Independencia</h2>
+<p><span data-legal="app"></span> es una herramienta independiente. No está afiliada, patrocinada ni aprobada por ningún operador postal, empresa de transporte o mensajería, ni por Google LLC, OpenStreetMap Foundation o el Instituto Geográfico Nacional. Las marcas citadas pertenecen a sus titulares y se mencionan solo para describir la compatibilidad.</p>
+<h2>Responsabilidad</h2>
+<p>Las rutas, distancias y horas son estimaciones. El conductor es siempre responsable de cumplir las normas de tráfico y de circulación (Real Decreto Legislativo 6/2015) y de no manipular el móvil mientras conduce.</p>
+<h2>Ley aplicable</h2>
+<p>Se aplica la legislación española. Si contratas como consumidor, puedes acudir a los tribunales de tu domicilio.</p>
+
+<p class="mut">Última revisión: <span data-legal="fechaTextos"></span>. Versión de la app: <span data-legal="version"></span>.</p>
+<p class="mut"><a href="privacidad.html">Privacidad</a> · <a href="aviso-legal.html">Aviso legal</a> · <a href="condiciones.html">Condiciones de uso</a> · <a href="licencias.html">Licencias</a></p>
+</main></body></html>

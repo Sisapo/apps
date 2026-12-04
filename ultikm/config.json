@@ -1,0 +1,6 @@
+{
+  "_nota": "Proveedor de mapas que usa la app. Vacío = valores por defecto (Nominatim de OpenStreetMap y mapa base del IGN). Para uso comercial con muchos usuarios, pon aquí un proveedor contratado compatible con Nominatim.",
+  "geoUrl": "",
+  "tileUrl": "",
+  "tileAttr": ""
+}

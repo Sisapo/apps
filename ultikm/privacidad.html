@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<title>Política de privacidad · Ultikm</title>
+<link rel="icon" href="icons/icon-192.png">
+<script src="legal-datos.js"></script>
+<style>
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(vendor/fonts/archivo-latin-wdth-normal.woff2) format('woff2')}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#555,#a0a0a0);--line:light-dark(#e3e3e3,#2a2a2a);--red:#e4002b}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:20px max(5vw,16px) 60px;border-top:8px solid var(--red)}
+h1{font:800 clamp(28px,6vw,38px)/1.1 Archivo;font-stretch:112%;margin:8px 0 4px}
+h2{font:800 20px/1.2 Archivo;font-stretch:108%;margin:28px 0 6px;border-top:2px solid var(--ink);padding-top:10px}
+.mut{color:var(--mut);font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+a{color:inherit} .pend{background:light-dark(#fff3c4,#4a3d00)}
+nav{margin-bottom:8px;font-size:14px}
+</style>
+</head>
+<body><main>
+<nav><a href="index.html">← Volver a la app</a></nav>
+
+<h1>Política de privacidad</h1>
+<p class="mut">Aplicación <span data-legal="app"></span>. Reglamento (UE) 2016/679 (RGPD) y Ley Orgánica 3/2018 (LOPDGDD).</p>
+
+<h2>1. Resumen</h2>
+<p>La app funciona <b>sin cuentas y sin servidor propio</b>. Todo lo que guardas (paradas, bases, citas, lugares y ajustes) queda <b>solo en tu dispositivo</b>. El titular de la app no recibe ni puede ver tus rutas.</p>
+
+<h2>2. Quién es quién</h2>
+<p><b>Titular de la app:</b> <span data-legal="titular"></span>, NIF <span data-legal="nif"></span>, <span data-legal="domicilio"></span>. Contacto: <span data-legal="email"></span>.</p>
+<p><b>Datos de tus rutas:</b> como el titular no los recibe ni los trata, no es responsable ni encargado de su tratamiento. Si repartes para una empresa, <b>la empresa que te asigna los envíos es la responsable</b> de esos datos y tú los usas siguiendo sus instrucciones. Si repartes por tu cuenta, el responsable eres tú.</p>
+<p><b>Comunicaciones de soporte:</b> si escribes al titular (por ejemplo, pegando el «informe de prueba»), el titular es responsable de esos mensajes.</p>
+
+<h2>3. Qué datos maneja la app</h2>
+<table>
+<tr><th>Dato</th><th>Dónde está</th><th>Para qué</th></tr>
+<tr><td>Código de envío o referencia</td><td>Solo en tu dispositivo</td><td>Identificar el bulto y evitar duplicados</td></tr>
+<tr><td>Dirección de entrega (calle, número, código postal, localidad) y tu nota</td><td>Solo en tu dispositivo; la dirección se envía al servicio de mapas para situarla</td><td>Situar la parada y ordenar la ruta</td></tr>
+<tr><td>Coordenadas de paradas, bases, citas y lugares guardados</td><td>Solo en tu dispositivo</td><td>Calcular el orden y abrir los tramos</td></tr>
+<tr><td>Imagen de la cámara</td><td>Se procesa en memoria y <b>no se guarda</b></td><td>Leer el código y la dirección de la etiqueta</td></tr>
+<tr><td>Tu ubicación GPS</td><td>Solo cuando pulsas «Estoy aquí» o «Fijar con mi ubicación»</td><td>Fijar un punto</td></tr>
+<tr><td>Clave de Google Maps (opcional)</td><td>Solo en tu dispositivo</td><td>Usar Google para situar direcciones</td></tr>
+</table>
+<p><b>La app no lee ni guarda el nombre del destinatario.</b> Al leer la etiqueta descarta todo menos la calle, el número y la localidad. No uses el campo «Nota» para escribir nombres, teléfonos u otros datos que no sean necesarios para la entrega.</p>
+<p>La app no usa publicidad, analítica, perfiles ni cookies de terceros. Guarda la información en el almacenamiento local del dispositivo, que es imprescindible para el servicio que pides (art. 22.2 de la Ley 34/2002, LSSI-CE).</p>
+
+<h2>4. Servicios de terceros</h2>
+<p>Para que funcione, tu dispositivo se conecta directamente a estos servicios, que reciben tu dirección IP y lo que se indica:</p>
+<table>
+<tr><th>Servicio</th><th>Qué recibe</th><th>Cuándo</th><th>Garantías</th></tr>
+<tr><td>Búsqueda de direcciones: Nominatim (OpenStreetMap Foundation, Reino Unido) u otro proveedor compatible que se configure</td><td>La dirección o el pueblo que se busca, sin código ni nombre</td><td>Al pulsar «Localizar»</td><td>Reino Unido: decisión de adecuación de la Comisión Europea, prorrogada por la Decisión de Ejecución (UE) 2025/2574</td></tr>
+<tr><td>Google Maps (Google LLC, EE. UU.)</td><td>Las paradas del tramo que abres; si pones clave, también las direcciones que se buscan</td><td>Al abrir un tramo o buscar con clave</td><td>Marco de Privacidad de Datos UE-EE. UU. (Decisión de Ejecución (UE) 2023/1795). Se rige por la política de privacidad de Google</td></tr>
+<tr><td>Mapa base y ortofoto: Instituto Geográfico Nacional (España)</td><td>La zona del mapa que miras</td><td>Al abrir el mapa</td><td>Organismo público español</td></tr>
+<tr><td>Alojamiento de la app (GitHub Pages, GitHub Inc., EE. UU.) en la versión web</td><td>Tu IP al descargar la app y su configuración de mapas</td><td>Al abrir o actualizar la app</td><td>Marco de Privacidad de Datos UE-EE. UU.</td></tr>
+</table>
+<p>Siempre que la parada tiene coordenadas, la app envía a Google Maps las coordenadas y no la dirección escrita.</p>
+
+<h2>5. Base jurídica</h2>
+<p>Para el titular, en las comunicaciones de soporte: tu solicitud (art. 6.1.b RGPD). Para la empresa de reparto que use la app con sus envíos: la ejecución del contrato de transporte con su cliente (art. 6.1.b) y su interés legítimo en organizar el reparto (art. 6.1.f), según su propio registro de actividades de tratamiento.</p>
+
+<h2>6. Cuánto tiempo se guardan</h2>
+<p>Las paradas se borran solas pasado el plazo que elijas en «Base y ajustes» (1, 7 o 30 días; 7 por defecto). Puedes borrarlas antes con «Quitar entregadas», «Vaciar ruta» o «Borrar todos mis datos». Las bases, citas y lugares guardados se conservan hasta que los borres. Los mensajes de soporte se conservan el tiempo necesario para atenderlos y, después, durante los plazos legales de prescripción.</p>
+
+<h2>7. Seguridad</h2>
+<p>La app funciona con conexión cifrada (HTTPS), no lleva código de terceros cargado desde otros servidores y limita los orígenes a los que puede conectarse. Protege tu dispositivo con bloqueo de pantalla: quien lo desbloquee puede ver la ruta guardada.</p>
+
+<h2>8. Tus derechos</h2>
+<p>Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad (arts. 15 a 22 RGPD):</p>
+<p>• Sobre los datos guardados en tu dispositivo, directamente en la app: «Copiar lista (CSV)» para obtener una copia, «Editar» para corregir y «Borrar todos mis datos» para suprimirlos.<br>
+• Sobre los envíos de una empresa de reparto, ante esa empresa.<br>
+• Sobre tus mensajes de soporte, escribiendo a <span data-legal="email"></span> con copia de un documento que te identifique.</p>
+<p>Si crees que no se han respetado tus derechos, puedes reclamar ante la <span data-legal="autoridad"></span>.</p>
+
+<h2>9. Menores</h2>
+<p>La app es una herramienta profesional de reparto y no está dirigida a menores de 14 años (art. 7 LOPDGDD).</p>
+
+<h2>10. Cambios</h2>
+<p>Si esta política cambia de forma importante, la app volverá a mostrar el aviso inicial.</p>
+
+<p class="mut">Última revisión: <span data-legal="fechaTextos"></span>. Versión de la app: <span data-legal="version"></span>.</p>
+<p class="mut"><a href="privacidad.html">Privacidad</a> · <a href="aviso-legal.html">Aviso legal</a> · <a href="condiciones.html">Condiciones de uso</a> · <a href="licencias.html">Licencias</a></p>
+</main></body></html>

@@ -1,0 +1,5 @@
+ultikm/movil/node_modules/
+ultikm/movil/www/
+ultikm/movil/android/
+*.jks
+*.keystore

@@ -1,0 +1,13 @@
+{
+  "appId": "com.ultikm.rutas",
+  "appName": "Ultikm",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

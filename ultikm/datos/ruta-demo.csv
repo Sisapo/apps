@@ -1,0 +1,24 @@
+codigo;direccion;lat;lon;nota
+DEMO0001;Calle Mayor 10, 28013 Madrid;;;Dato ficticio
+DEMO0002;Calle del Arenal 15, 28013 Madrid;;;Dato ficticio
+DEMO0003;Calle de Atocha 50, 28012 Madrid;;;Dato ficticio
+DEMO0004;Calle de Toledo 30, 28005 Madrid;;;Dato ficticio
+DEMO0005;Calle de Segovia 20, 28005 Madrid;;;Dato ficticio
+DEMO0006;Calle de Bailén 8, 28013 Madrid;;;Dato ficticio
+DEMO0007;Calle de Fuencarral 40, 28004 Madrid;;;Dato ficticio
+DEMO0008;Calle de Hortaleza 25, 28004 Madrid;;;Dato ficticio
+DEMO0009;Calle de San Bernardo 60, 28015 Madrid;;;Dato ficticio
+DEMO0010;Calle de la Princesa 30, 28008 Madrid;;;Dato ficticio
+DEMO0011;Calle de Preciados 20, 28013 Madrid;;;Dato ficticio
+DEMO0012;Calle de las Huertas 18, 28014 Madrid;;;Dato ficticio
+DEMO0013;Calle de Embajadores 40, 28012 Madrid;;;Dato ficticio
+DEMO0014;Calle de Lavapiés 12, 28012 Madrid;;;Dato ficticio
+DEMO0015;Calle de Sagasta 15, 28004 Madrid;;;Dato ficticio
+DEMO0016;Calle de Velázquez 50, 28001 Madrid;;;Dato ficticio
+DEMO0017;Calle de Serrano 40, 28001 Madrid;;;Dato ficticio
+DEMO0018;Calle de Goya 30, 28001 Madrid;;;Dato ficticio
+DEMO0019;Calle de O'Donnell 20, 28009 Madrid;;;Dato ficticio
+DEMO0020;Calle del Doctor Esquerdo 40, 28028 Madrid;;;Dato ficticio
+DEMO0021;Calle de Narváez 20, 28009 Madrid;;;Dato ficticio
+DEMO0022;Plaza de la Independencia 1, 28001 Madrid;;;Dato ficticio
+DEMO0023;Calle de Fuencarral 40, 28004 Madrid;;;Segundo bulto, misma dirección
