@@ -357,7 +357,7 @@ table.rg{width:100%}table.rg td.num{text-align:right}table.rg tr.tot td{font-wei
     <div class="pane hide" id="p-texto">
       <h3>Editar texto existente</h3>
       <div class="row"><button id="bEditMode">Activar selección de texto</button></div>
-      <p class="note">Toca una línea del documento para cambiarla. Se reescribe el texto real del PDF con su misma tipografía, tamaño, color y posición; si faltan letras en la fuente incrustada, se usa una tipografía métricamente equivalente (Arial, Times, Courier, Calibri, Cambria).</p>
+      <p class="note">Toca cualquier línea: se abre su párrafo o su celda de tabla completos. Puedes alargar o acortar el texto y se recompone con la misma tipografía, estilos y alineación; lo que hay debajo (texto, tablas, imágenes) se desplaza y las filas de tabla crecen si hace falta. Si faltan letras en la fuente incrustada, se usa una tipografía métricamente equivalente.</p>
       <h3>Tipos de letra de la página visible</h3>
       <div id="fontList" class="note">—</div>
       <p class="note">En páginas escaneadas no hay texto editable: usa «OCR e IA» para reconocerlo.</p>
@@ -425,6 +425,7 @@ table.rg{width:100%}table.rg td.num{text-align:right}table.rg tr.tot td{font-wei
 <script src="forge.min.js"></script>
 <script src="core.js"></script>
 <script src="pdfedit.js"></script>
+<script src="reflow.js"></script>
 <script src="lib/jszip.min.js"></script>
 <script src="lib/purify.min.js"></script>
 <script src="lib/marked.umd.js"></script>

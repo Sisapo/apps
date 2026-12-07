@@ -176,6 +176,7 @@
         const tx = ((w0 / 1000) * gs.fs + gs.Tc + sp) * gs.Th;
         Tm = mul([1, 0, 0, 1, tx, 0], Tm);
         run.adv += tx; const u = f.toUni(c); run.text += u; if (u) for (const ch of u) f.used.add(ch);
+        if (u && u.trim()) run.lastNs = Tm.slice();
       }
     };
     const beginRun = (opTok, kind, startTok) => {
@@ -183,7 +184,7 @@
       return { kind, opS: startTok.s, opE: opTok.e, fname: gs.fname, font: gs.font, fs: gs.fs, Th: gs.Th, Tc: gs.Tc, Tw: gs.Tw, Ts: gs.Ts, Tr: gs.Tr,
         fill: gs.cs ? [gs.cs, ...gs.fill] : gs.fill.slice(), Tm: Tm.slice(), ctm: gs.ctm.slice(), x: Trm[4], y: Trm[5], size: Math.hypot(Trm[2], Trm[3]), text: '', adv: 0, kern: 0 };
     };
-    const finishRun = (r) => { const End = mul(mul([1, 0, 0, 1, 0, gs.Ts], Tm), gs.ctm); r.x2 = End[4]; r.y2 = End[5]; runs.push(r); };
+    const finishRun = (r) => { const End = mul(mul([1, 0, 0, 1, 0, gs.Ts], Tm), gs.ctm); r.x2 = End[4]; r.y2 = End[5]; r.x2t = r.lastNs ? mul(mul([1, 0, 0, 1, 0, gs.Ts], r.lastNs), gs.ctm)[4] : r.x; delete r.lastNs; runs.push(r); };
     for (let k = 0; k < toks.length; k++) {
       const tk = toks[k];
       if (tk.t !== 'op') {
@@ -330,5 +331,5 @@
     return { mode, font: fontLabel, missing, original: [...new Set(segs.map(g => g.fi ? g.fi.clean : g.fname))].join(' + ') };
   }
 
-  G.PDFEdit = { analyze, runsForItem, segments, replace, equivalent, _lex: lex };
+  G.PDFEdit = { analyze, runsForItem, segments, replace, equivalent, missingFor, _lex: lex, _mul: mul, _fmt: fmt, _latin1: latin1, _fromLatin1: fromLatin1, _colorOf: colorOf };
 })(window);

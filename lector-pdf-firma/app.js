@@ -432,6 +432,53 @@ function guessFont(real, fam) {
 }
 const famName = { sans: 'Helvetica', serif: 'Times', mono: 'Courier' };
 async function editItem(P, it) {
+  // Recomposición del párrafo o celda completos (lo habitual al alargar o acortar texto)
+  let st0, an0, pl;
+  try {
+    st0 = await C.open(S.bytes); an0 = await PDFEdit.analyze(st0, P.i);
+    const mb = st0.doc.getPage(P.i).getMediaBox();
+    pl = Reflow.plan(an0, it, [mb.x, mb.y, mb.x + mb.width, mb.y + mb.height]);
+  } catch (e) { console.warn(e); }
+  if (!pl) return editLine(P, it);
+  const alignTxt = { justify: 'justificado', left: 'alineado a la izquierda', right: 'alineado a la derecha', center: 'centrado' }[pl.align];
+  const box = document.createElement('div');
+  const info = document.createElement('div'); info.className = 'fontinfo';
+  info.textContent = (pl.cell ? 'Celda de tabla' : 'Párrafo') + ' · ' + pl.para.length + (pl.para.length === 1 ? ' línea' : ' líneas') + ' · ' + alignTxt + ' · ' + [...new Set(pl.styles.map(s => s.fi ? s.fi.clean : s.r0.fname))].join(', ') + ' ' + (Math.round(pl.size * 10) / 10) + ' pt';
+  const help = Object.assign(document.createElement('p'), { className: 'note', textContent: 'Cambia lo que quieras: el texto se recompone con la misma tipografía, estilos (negritas, colores), sangría y alineación, y lo que hay debajo se desplaza para que todo siga encajando.' });
+  const ta = document.createElement('textarea'); ta.value = pl.text.replace(/​/g, ''); ta.rows = Math.min(10, Math.ceil(pl.text.length / 55) + 2);
+  const prev = document.createElement('div'); prev.className = 'note';
+  const modes = document.createElement('div');
+  modes.innerHTML = '<label>Cómo aplicar el cambio</label><label class="chk"><input type="radio" name="pMode" value="reflow" checked> Integrar en el ' + (pl.cell ? 'celda (la fila crece si hace falta)' : 'párrafo y recolocar lo de debajo') + '</label><label class="chk"><input type="radio" name="pMode" value="line"> Editar solo la línea tocada</label><label class="chk"><input type="radio" name="pMode" value="ann"> Superposición: conserva intactas las firmas digitales</label>';
+  box.append(info, help, ta, prev, modes);
+  let tmr = null;
+  const preview = () => { clearTimeout(tmr); tmr = setTimeout(async () => {
+    try {
+      const t = ta.value; if (t.replace(/\s+/g, ' ').trim() === pl.text.replace(/​/g, '').replace(/\s+/g, ' ').trim()) { prev.textContent = ''; return; }
+      const r = await Reflow.apply(st0, P.i, an0, pl, t.replace(/-\s/g, m => m), { dryRun: true });
+      const fmtPt = v => (Math.round(Math.abs(v) * 10) / 10).toLocaleString('es-ES');
+      prev.className = 'note ok';
+      prev.textContent = 'Ocupará ' + r.lines + (r.lines === 1 ? ' línea' : ' líneas') + (r.lines !== r.oldLines ? ' (antes ' + r.oldLines + ')' : '') + (Math.abs(r.extra) > 0.1 ? (r.extra > 0 ? '; lo de debajo bajará ' : '; lo de debajo subirá ') + fmtPt(r.extra) + ' pt' : '; nada más se mueve') + (r.compressed ? '; letra ligeramente estrechada al ' + r.compressed + ' % para que quepa en la página' : '') + '.';
+    } catch (e) { prev.className = 'note bad'; prev.textContent = e.message; }
+  }, 350); };
+  ta.addEventListener('input', preview);
+  if (!(await ask('Editar texto', box, 'Aplicar'))) return;
+  const mode = box.querySelector('input[name=pMode]:checked').value;
+  if (mode === 'line') return editLine(P, it);
+  if (mode === 'ann') {
+    const g0 = pl.styles[0]; const gg = guessFont(g0.fi && g0.fi.clean, '');
+    return commit(st => C.addAnnotation(st, P.i, { type: 'replace', autoWidth: true, rect: itemRect(it), text: ta.value, family: gg.family, size: Math.round(pl.size * 10) / 10, bold: gg.bold, italic: gg.italic, color: '#000000', bg: '#ffffff' }), 'Editando texto');
+  }
+  if (!(await warnIfSigned('Editar el texto'))) return;
+  let res = null;
+  await commit(async st => {
+    const an = await PDFEdit.analyze(st, P.i); const mb = st.doc.getPage(P.i).getMediaBox();
+    const p2 = Reflow.plan(an, it, [mb.x, mb.y, mb.x + mb.width, mb.y + mb.height]);
+    if (!p2) throw new Error('No se ha podido localizar el párrafo; vuelve a seleccionarlo.');
+    res = await Reflow.apply(st, P.i, an, p2, ta.value);
+  }, 'Recomponiendo el texto');
+  if (res) status('Texto integrado: ' + res.lines + (res.lines === 1 ? ' línea' : ' líneas') + (Math.abs(res.extra) > 0.1 ? ', contenido inferior desplazado ' + (Math.round(Math.abs(res.extra) * 10) / 10).toLocaleString('es-ES') + ' pt' : '') + (res.compressed ? ', letra estrechada al ' + res.compressed + ' %' : '') + (res.fonts.length ? '. Letras no incluidas en la fuente original (' + res.missing.join(' ') + ') escritas con ' + res.fonts.join(', ') : '') + '.', 'ok');
+}
+async function editLine(P, it) {
   // 1) intentar la edición real del texto del PDF (misma fuente, tamaño, color y posición)
   let segs = [];
   try { const st0 = await C.open(S.bytes); const an0 = await PDFEdit.analyze(st0, P.i); segs = PDFEdit.segments(PDFEdit.runsForItem(an0, it)); } catch (e) { console.warn(e); }
