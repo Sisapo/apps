@@ -432,28 +432,56 @@ function guessFont(real, fam) {
 }
 const famName = { sans: 'Helvetica', serif: 'Times', mono: 'Courier' };
 async function editItem(P, it) {
+  // 1) intentar la edición real del texto del PDF (misma fuente, tamaño, color y posición)
+  let segs = [];
+  try { const st0 = await C.open(S.bytes); const an0 = await PDFEdit.analyze(st0, P.i); segs = PDFEdit.segments(PDFEdit.runsForItem(an0, it)); } catch (e) { console.warn(e); }
+  if (segs.length) {
+    const box = document.createElement('div');
+    box.appendChild(Object.assign(document.createElement('p'), { className: 'note', textContent: 'Se reescribe el texto real del PDF con su misma tipografía, tamaño, color y posición. Si la fuente incrustada no contiene alguna letra nueva, se usará una tipografía métricamente equivalente.' }));
+    segs.forEach((g, k) => {
+      const fi = document.createElement('div'); fi.className = 'fontinfo'; fi.style.marginTop = '8px';
+      fi.textContent = (segs.length > 1 ? 'Tramo ' + (k + 1) + ' · ' : '') + 'Tipografía: ' + g.label + (g.font && g.font.embedded ? ' (incrustada)' : '');
+      const ta = document.createElement('textarea'); ta.value = g.text; ta.dataset.k = k; ta.rows = Math.min(4, Math.ceil(g.text.length / 50) + 1);
+      const warn = document.createElement('div'); warn.className = 'note';
+      const check = () => { const m = [...new Set([...ta.value.replace(/\n/g, '')])].filter(ch => { const f = g.font; if (!f || f.unsupported) return true; const c = f.encodable.get(ch); return !(c !== undefined && (!f.embedded || !f.subset || f.used.has(ch) || ch === ' ')); }); warn.textContent = m.length ? 'La fuente incrustada no incluye: ' + m.join(' ') + ' → se usará ' + PDFEdit.equivalent(g.font).label + '.' : '✓ Se mantiene la tipografía original.'; warn.className = 'note ' + (m.length ? 'warn' : 'ok'); };
+      ta.addEventListener('input', check); check();
+      box.append(fi, ta, warn);
+    });
+    const modes = document.createElement('div');
+    modes.innerHTML = '<label>Cómo aplicar el cambio</label><label class="chk"><input type="radio" name="eMode" value="real" checked> Editar el texto del PDF (recomendado)</label><label class="chk"><input type="radio" name="eMode" value="ann"> Superposición: conserva intactas las firmas digitales</label>';
+    box.appendChild(modes);
+    if (!(await ask('Editar texto', box, 'Aplicar'))) return;
+    const texts = [...box.querySelectorAll('textarea')].map(t => t.value);
+    const mode = box.querySelector('input[name=eMode]:checked').value;
+    if (mode === 'real') {
+      if (!(await warnIfSigned('Editar el texto'))) return;
+      let res = null;
+      await commit(async st => {
+        const an = await PDFEdit.analyze(st, P.i); const sg = PDFEdit.segments(PDFEdit.runsForItem(an, it));
+        if (sg.length !== segs.length) throw new Error('El texto ha cambiado; vuelve a seleccionarlo.');
+        res = await PDFEdit.replace(st, P.i, an, sg.map((g, k) => ({ runs: g.runs, text: texts[k] })));
+      }, 'Editando texto');
+      if (res) status(res.mode === 'original' ? 'Texto editado con la tipografía original (' + res.original + ').' : 'Texto editado. Faltaban letras en la fuente incrustada (' + res.missing.join(' ') + '); se ha usado ' + res.font + '.', 'ok');
+      return;
+    }
+    const g0 = segs[0]; const gg = guessFont(g0.font && g0.font.clean, '');
+    return commit(st => C.addAnnotation(st, P.i, { type: 'replace', autoWidth: true, rect: itemRect(it), text: texts.join(''), family: gg.family, size: Math.round(g0.size * 10) / 10, bold: gg.bold, italic: gg.italic, color: '#000000', bg: '#ffffff' }), 'Editando texto');
+  }
+  // 2) texto dentro de un bloque gráfico u origen no compatible: superposición
   const f = (P.fonts.find(x => x.id === it.fontName)) || {};
   const g = guessFont(f.real, f.fam);
   const t = it.transform; const size = Math.round(Math.hypot(t[2], t[3]) * 10) / 10;
   const box = document.createElement('div');
-  box.innerHTML = `<div class="fontinfo">Letra detectada: <b class="fi"></b> · ${size} pt → se usará <b>${famName[g.family]}${g.bold ? ' negrita' : ''}${g.italic ? ' cursiva' : ''}</b></div>
+  box.innerHTML = `<p class="note">Este texto no se puede reescribir directamente (está dentro de un bloque gráfico o usa una codificación no compatible). Se colocará encima con una tipografía similar.</p><div class="fontinfo">Letra detectada: <b class="fi"></b> · ${size} pt → se usará <b>${famName[g.family]}${g.bold ? ' negrita' : ''}${g.italic ? ' cursiva' : ''}</b></div>
   <label>Nuevo texto</label><textarea id="eTxt"></textarea>
   <div class="row"><div><label>Letra</label><select id="eFam"><option value="sans">Sin serifa</option><option value="serif">Con serifa</option><option value="mono">Monoespaciada</option></select></div><div style="max-width:90px"><label>Tamaño</label><input type="number" id="eSize"></div><div style="max-width:70px"><label>Color</label><input type="color" id="eCol" value="#000000" style="width:100%;height:40px;border:0;background:none"></div></div>
-  <div class="row"><label class="chk"><input type="checkbox" id="eB"> Negrita</label><label class="chk"><input type="checkbox" id="eI"> Cursiva</label></div>
-  <label>Cómo aplicar el cambio</label>
-  <label class="chk"><input type="radio" name="eMode" value="ann" checked> Superposición: conserva válidas las firmas</label>
-  <label class="chk"><input type="radio" name="eMode" value="flat"> Integrar en la página: las firmas previas aparecerán como «modificado»</label>`;
+  <div class="row"><label class="chk"><input type="checkbox" id="eB"> Negrita</label><label class="chk"><input type="checkbox" id="eI"> Cursiva</label></div>`;
   box.querySelector('.fi').textContent = g.pretty;
   box.querySelector('#eTxt').value = it.str; box.querySelector('#eFam').value = g.family; box.querySelector('#eSize').value = size;
   box.querySelector('#eB').checked = g.bold; box.querySelector('#eI').checked = g.italic;
   if (!(await ask('Editar texto', box, 'Aplicar'))) return;
-  const text = box.querySelector('#eTxt').value;
-  const mode = box.querySelector('input[name=eMode]:checked').value;
-  const spec = { rect: itemRect(it), text, family: box.querySelector('#eFam').value, size: +box.querySelector('#eSize').value || size, bold: box.querySelector('#eB').checked, italic: box.querySelector('#eI').checked, color: box.querySelector('#eCol').value, bg: '#ffffff' };
-  if (mode === 'flat') {
-    if (!(await warnIfSigned('Integrar el texto'))) return;
-    await commit(st => C.flattenText(st, P.i, spec), 'Editando texto');
-  } else await commit(st => C.addAnnotation(st, P.i, { type: 'replace', autoWidth: true, ...spec }), 'Editando texto');
+  const spec = { rect: itemRect(it), text: box.querySelector('#eTxt').value, family: box.querySelector('#eFam').value, size: +box.querySelector('#eSize').value || size, bold: box.querySelector('#eB').checked, italic: box.querySelector('#eI').checked, color: box.querySelector('#eCol').value, bg: '#ffffff' };
+  await commit(st => C.addAnnotation(st, P.i, { type: 'replace', autoWidth: true, ...spec }), 'Editando texto');
 }
 function showFonts() {
   const P = S.pages[S.cur];

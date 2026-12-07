@@ -131,7 +131,7 @@ mark.hit{background:#ffe066;color:inherit;border-radius:2px}mark.hit.cur{backgro
 body.comic-open{overflow:hidden}
 
 /* inicio */
-.steps{padding-left:20px}.steps li{margin:4px 0}details summary{cursor:pointer;font-weight:600;margin:10px 0}code{background:var(--bg);padding:1px 5px;border-radius:4px}.note.ok{color:var(--ok)}.note.bad{color:var(--bad)}
+.steps{padding-left:20px}.steps li{margin:4px 0}details summary{cursor:pointer;font-weight:600;margin:10px 0}code{background:var(--bg);padding:1px 5px;border-radius:4px}.note.ok{color:var(--ok)}.note.bad{color:var(--bad)}.note.warn{color:var(--warn)}
 body.is-home aside,body.is-home #bZoomIn,body.is-home #bZoomOut,body.is-home #bUndo,body.is-home #bSave,body.is-home #bShare,body.is-home #bHome{display:none!important}
 body.is-home .work{grid-template-columns:1fr}
 @media(max-width:860px){body.is-home #viewer{height:auto;overflow:visible}}
@@ -357,7 +357,7 @@ table.rg{width:100%}table.rg td.num{text-align:right}table.rg tr.tot td{font-wei
     <div class="pane hide" id="p-texto">
       <h3>Editar texto existente</h3>
       <div class="row"><button id="bEditMode">Activar selección de texto</button></div>
-      <p class="note">Toca una línea del documento para cambiarla. Se detecta su tipo de letra y tamaño y se sustituye por la fuente estándar más parecida.</p>
+      <p class="note">Toca una línea del documento para cambiarla. Se reescribe el texto real del PDF con su misma tipografía, tamaño, color y posición; si faltan letras en la fuente incrustada, se usa una tipografía métricamente equivalente (Arial, Times, Courier, Calibri, Cambria).</p>
       <h3>Tipos de letra de la página visible</h3>
       <div id="fontList" class="note">—</div>
       <p class="note">En páginas escaneadas no hay texto editable: usa «OCR e IA» para reconocerlo.</p>
@@ -424,6 +424,7 @@ table.rg{width:100%}table.rg td.num{text-align:right}table.rg tr.tot td{font-wei
 <script src="pdf-lib.min.js"></script>
 <script src="forge.min.js"></script>
 <script src="core.js"></script>
+<script src="pdfedit.js"></script>
 <script src="lib/jszip.min.js"></script>
 <script src="lib/purify.min.js"></script>
 <script src="lib/marked.umd.js"></script>
