@@ -6,7 +6,9 @@
   const FOLDER = 'Lector y oficina';
   const API = 'https://www.googleapis.com/drive/v3', UP = 'https://www.googleapis.com/upload/drive/v3';
   const LS = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} } };
-  let token = null, tokenExp = 0, tokenClient = null, folderId = LS.get('kgd-folder'), busy = false;
+  let token = null, tokenExp = 0, tokenClient = null, folderId = null, busy = false, pickAccount = false;
+  const fKey = () => 'kgd-folder:' + (LS.get('kgd-email') || '');
+  folderId = LS.get(fKey());
 
   const say = (t, k) => { const e = $('gdState'); if (e) { e.textContent = t; e.className = 'note ' + (k || ''); } };
   const DEFAULT_CLIENT = '102078121311-o18snu4cck8qcqfvqvvh3ev3miasavik.apps.googleusercontent.com'; // proyecto «Lector oficina»
@@ -25,10 +27,19 @@
     return new Promise((res, rej) => {
       tokenClient = G.google.accounts.oauth2.initTokenClient({
         client_id: clientId(), scope: 'https://www.googleapis.com/auth/drive.file',
-        callback: r => { if (r.error) return rej(new Error(r.error_description || r.error)); token = r.access_token; tokenExp = Date.now() + (r.expires_in || 3600) * 1000; LS.set('kgd-ok', '1'); res(token); },
+        callback: async r => {
+          if (r.error) return rej(new Error(r.error === 'access_denied' ? 'Google denegó el acceso. Si la cuenta no está en «Usuarios de prueba» del proyecto, añádela; si lo está, vuelve a intentarlo y marca la casilla de acceso a Drive.' : (r.error_description || r.error)));
+          token = r.access_token; tokenExp = Date.now() + (r.expires_in || 3600) * 1000; LS.set('kgd-ok', '1'); pickAccount = false;
+          try { const u = (await (await api(API + '/about?fields=user(emailAddress)')).json()).user; const em = u && u.emailAddress || '';
+                if (em !== LS.get('kgd-email')) { LS.set('kgd-email', em); folderId = LS.get(fKey()); } } catch (e) {}
+          showAccount(); res(token);
+        },
         error_callback: e => rej(new Error(e.type === 'popup_closed' ? 'Ventana de Google cerrada.' : e.type === 'popup_failed_to_open' ? 'El navegador bloqueó la ventana de Google: pulsa «Conectar».' : (e.message || e.type)))
       });
-      tokenClient.requestAccessToken({ prompt: interactive && !LS.get('kgd-ok') ? 'consent' : '' });
+      const em = LS.get('kgd-email');
+      const opt = { prompt: pickAccount ? 'select_account' : (interactive && !LS.get('kgd-ok') ? 'select_account consent' : '') };
+      if (em && !pickAccount) opt.login_hint = em;
+      tokenClient.requestAccessToken(opt);
     });
   }
   async function api(url, opts = {}) {
@@ -42,7 +53,7 @@
     const q = encodeURIComponent(`name='${FOLDER}' and mimeType='application/vnd.google-apps.folder' and trashed=false`);
     const j = await (await api(API + '/files?q=' + q + '&fields=files(id)&spaces=drive')).json();
     folderId = j.files && j.files[0] ? j.files[0].id : (await (await api(API + '/files?fields=id', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: FOLDER, mimeType: 'application/vnd.google-apps.folder' }) })).json()).id;
-    LS.set('kgd-folder', folderId); return folderId;
+    LS.set(fKey(), folderId); return folderId;
   }
   function multipart(meta, blob) {
     const b = 'kgd' + Math.random().toString(36).slice(2);
@@ -116,11 +127,19 @@
   O.Store.del = id => { const d = deleted(); d.push(id); LS.set('kgd-deleted', JSON.stringify(d)); schedule(); return del0(id); };
   G.addEventListener('online', schedule);
 
+  function showAccount() { const e = $('gdAcct'); if (!e) return; const em = LS.get('kgd-email'); e.textContent = em ? 'Cuenta: ' + em : 'Sin cuenta conectada.'; const b = $('gdSwitch'); if (b) b.hidden = !(em || LS.get('kgd-ok')); }
+  function switchAccount() {
+    if (token && G.google && G.google.accounts) { try { G.google.accounts.oauth2.revoke(token, () => {}); } catch (e) {} }
+    token = null; tokenExp = 0; folderId = null; LS.set('kgd-email', null); LS.set('kgd-ok', null); LS.set('kgd-last', null);
+    pickAccount = true; showAccount();
+    return sync(true).catch(() => {});
+  }
   function wire() {
     const box = $('gdBox'); if (!box) return;
     $('gdClient').value = clientId(); $('gdAuto').checked = LS.get('kgd-auto') === '1';
     const refresh = () => { const has = !!clientId(); $('gdSetup').open = !has; $('gdSync').disabled = !has; say(has ? (LS.get('kgd-last') ? 'Última sincronización: ' + LS.get('kgd-last') : 'Listo para conectar.') : 'Configura primero el identificador de Google.'); };
-    $('gdSave').onclick = () => { const v = $('gdClient').value.trim(); if (!/\.apps\.googleusercontent\.com$/.test(v)) return say('El identificador debe terminar en .apps.googleusercontent.com', 'bad'); LS.set('kgd-client', v); LS.set('kgd-ok', null); token = null; refresh(); };
+    $('gdSave').onclick = () => { const v = $('gdClient').value.replace(/\s+/g, ''); if (!v || v === DEFAULT_CLIENT) { LS.set('kgd-client', null); } else if (!/^[\w-]+\.apps\.googleusercontent\.com$/.test(v)) return say('El identificador debe terminar en .apps.googleusercontent.com (déjalo vacío para usar el de serie).', 'bad'); else LS.set('kgd-client', v); $('gdClient').value = clientId(); LS.set('kgd-ok', null); token = null; refresh(); say('Configuración guardada.', 'ok'); };
+    $('gdSwitch').onclick = switchAccount; showAccount();
     $('gdSync').onclick = () => sync(true).catch(() => {});
     $('gdAuto').onchange = () => LS.set('kgd-auto', $('gdAuto').checked ? '1' : '0');
     $('gdOrigin').textContent = location.origin;
